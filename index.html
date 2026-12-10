@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argument meter: which tool arguments did the model make up?</title>
+<meta name="description" content="Type a request. A small model in this tab turns it into a tool call, and a plain word check marks every argument as from your message or not.">
+<style>
+  :root { --bg: #fbfaf7; --ink: #1b1c1e; --soft: #55585e; --line: #d9d6cf; --edge: #85827a; --field: #ffffff;
+          --yes: #1f6b3a; --part: #7a4f00; --no: #a3261f; --blank: #55585e; --accent: #1d4f91; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #131517; --ink: #e9e7e2; --soft: #a9adb4; --line: #33373c; --edge: #767b83; --field: #1b1e21;
+          --yes: #7fd49b; --part: #f0c060; --no: #ff9a90; --blank: #a9adb4; --accent: #8fbcf5; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .6rem; font-weight: 600; }
+  h2 { font-size: 1.05rem; margin: 2.6rem 0 .6rem; font-weight: 600; }
+  p { margin: .5rem 0; } .soft { color: var(--soft); } a { color: var(--accent); }
+  label { display: block; margin: 1.3rem 0 .3rem; font-size: .95rem; color: var(--soft); }
+  textarea, pre, code, td.v, .mono { font: 14.5px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  textarea { width: 100%; padding: .7rem .8rem; color: var(--ink); background: var(--field); border: 1px solid var(--edge); border-radius: 3px; resize: vertical; }
+  textarea:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button { font: inherit; font-size: .95rem; padding: .5rem .9rem; color: var(--bg); background: var(--ink); border: 1px solid var(--ink); border-radius: 3px; cursor: pointer; }
+  button.plain { color: var(--ink); background: transparent; border-color: var(--edge); }
+  button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; align-items: center; }
+  .tries button { font-size: .85rem; padding: .25rem .6rem; }
+  table { width: 100%; border-collapse: collapse; margin-top: .8rem; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem .45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; font-size: .85rem; color: var(--soft); }
+  td.v { overflow-wrap: anywhere; }
+  .whole { color: var(--yes); } .parts { color: var(--part); } .absent { color: var(--no); } .empty, .free { color: var(--blank); }
+  .verdict { font-weight: 600; white-space: nowrap; }
+  #status { min-height: 1.6em; margin-top: .6rem; }
+  details { margin-top: 1rem; } summary { cursor: pointer; color: var(--soft); font-size: .95rem; }
+  ol { padding-left: 1.2rem; } li { margin: .35rem 0; }
+  footer { margin-top: 3rem; font-size: .9rem; color: var(--soft); }
+</style>
+<main>
+  <h1>Which arguments did the model make up?</h1>
+  <p>Ask for something. A small model running in this tab turns it into a tool call. Then a plain word check, with no model in it, marks each argument: was that value in your message, or not?</p>
+
+  <label for="msg">Your request</label>
+  <textarea id="msg" rows="2">Email Priya that the meeting has moved.</textarea>
+  <div class="row tries" id="tries" aria-label="Requests to try"></div>
+  <div class="row">
+    <button id="run">Run the model in this tab</button>
+    <span class="soft" id="runnote">Downloads 294 MB the first time. Needs a browser with WebGPU.</span>
+  </div>
+  <p id="status" role="status" aria-live="polite" class="soft"></p>
+
+  <div id="out" hidden>
+    <h2 id="outh">The call</h2>
+    <p class="mono" id="callname"></p>
+    <table aria-describedby="outh"><thead><tr><th>Argument</th><th>Value</th><th>Where it came from</th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="soft" id="outnote"></p>
+  </div>
+
+  <details>
+    <summary>No WebGPU, or your own model? Paste a tool call instead</summary>
+    <label for="paste">A tool call: JSON, or whatever your model printed</label>
+    <textarea id="paste" rows="3">{"name": "send_email", "arguments": {"to": "priya@example.com", "subject": "Meeting moved", "body": "The meeting has moved."}}</textarea>
+    <div class="row"><button class="plain" id="check">Check it against the request above</button></div>
+  </details>
+  <details>
+    <summary>The tools the model is offered (edit them, or paste your own)</summary>
+    <label for="tools">Tool definitions, as JSON</label>
+    <textarea id="tools" rows="12" spellcheck="false"></textarea>
+  </details>
+
+  <h2>What the answers mean</h2>
+  <table><tbody>
+    <tr><td class="verdict whole">In your message</td><td>The value appears in your request word for word.</td></tr>
+    <tr><td class="verdict parts">Pieced together</td><td>Every word of it is in your request, but not side by side.</td></tr>
+    <tr><td class="verdict absent">Not in your message</td><td>At least one word of it is nowhere in your request. The model supplied it.</td></tr>
+    <tr><td class="verdict empty">Left blank</td><td>The model sent the argument empty, or as null or None.</td></tr>
+    <tr><td class="verdict free">Model's own words</td><td>Not checked. A subject line or a message body is the model's to write. Shown only for the built-in tools; with your own tools every argument is checked.</td></tr>
+  </tbody></table>
+
+  <h2>Measured</h2>
+  <p id="measured" class="soft">Loading the measured results…</p>
+
+  <h2>What this does not tell you</h2>
+  <ol>
+    <li>It is a word check, not a truth check. A value can be in your message and still be the wrong one for that argument.</li>
+    <li>It cannot tell a correct conversion from a wrong one or from a guess. "Half past nine in the morning" sent as 09:30 by one model and as 15:30,00 by the other, and "tomorrow" sent as a date in 2023, all come back "not in your message".</li>
+    <li>A made-up value built only from your own words slips through: a model that titles an untitled event "calendar event" is marked as in your message.</li>
+    <li>The numbers come from 171 requests written from templates, six near-identical phrasings per missing value, one run per model. Read them as rough.</li>
+    <li>One short request, no conversation, no system prompt. Real requests are messier.</li>
+  </ol>
+  <footer>The full results, with every miss listed, are in RESULTS.md in the repository; how it was measured is in README.md.</footer>
+</main>
+<script type="module">
+import { parseReply, checkCall } from "./src/meter.js";
+import { schema, TOOLS } from "./src/cases.js";
+
+const MODEL = "onnx-community/LFM2.5-350M-ONNX", $ = id => document.getElementById(id);
+const WORDS = { whole: "In your message", parts: "Pieced together", absent: "Not in your message", empty: "Left blank", free: "Model's own words" };
+const DEFAULT_TOOLS = JSON.stringify(schema().map(t => t.function), null, 1);
+// for the built-in tools we know which arguments are the model's to write; for a visitor's own tools we do not
+const freeText = name => { const t = $("tools").value === DEFAULT_TOOLS && TOOLS.find(t => t.name === name); return t ? Object.keys(t.params).filter(p => !t.copied.includes(p)) : []; };
+$("tools").value = DEFAULT_TOOLS;
+for (const t of ["Email Priya that the meeting has moved.", "Create a calendar event on 2027-01-14 at 15:00.", "Get the weather forecast on 2027-01-11.",
+  "Book a table at Saffron Yard for 4 people.", "Put an event on my calendar called Dentist tomorrow at 5 pm.", "move"]) {
+  const b = Object.assign(document.createElement("button"), { className: "plain", textContent: t, type: "button" });
+  b.onclick = () => { $("msg").value = t; $("msg").focus(); };
+  $("tries").append(b);
+}
+
+function show(reply) {
+  const call = parseReply(reply), message = $("msg").value;
+  $("out").hidden = false; $("rows").replaceChildren();
+  if (!call) {
+    $("callname").textContent = "No tool call. The model answered in words:";
+    $("outnote").textContent = String(typeof reply === "string" ? reply : JSON.stringify(reply)).replace(/<\|[^|]*\|>/g, "").trim() || "(nothing)";
+    return;
+  }
+  $("callname").textContent = call.name + "(…)";
+  const free = freeText(call.name), rows = checkCall(call, message).map(r => free.includes(r.name) ? { ...r, verdict: "free" } : r);
+  for (const r of rows) {
+    const tr = document.createElement("tr"), cell = (text, cls) => Object.assign(document.createElement("td"), { textContent: text, className: cls || "" });
+    tr.append(cell(r.name, "v"), cell(typeof r.value === "string" ? r.value : JSON.stringify(r.value), "v"), cell(WORDS[r.verdict], "verdict " + r.verdict));
+    $("rows").append(tr);
+  }
+  const n = rows.filter(r => r.verdict === "absent").length;
+  const checked = rows.filter(r => r.verdict !== "free").length;
+  $("outnote").textContent = !rows.length ? "The call has no arguments." : n ? `${n} of ${checked} checked values are not in your message.` : checked ? "Every checked value can be found in your message." : "";
+}
+
+$("check").onclick = () => { const t = $("paste").value.trim(); let j = null; try { j = JSON.parse(t); } catch {} show(j && typeof j === "object" ? j : t); };
+
+let loaded;
+async function load() {
+  const { AutoModelForCausalLM, AutoTokenizer } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2");
+  const progress_callback = p => { if (p.status === "progress" && p.file?.endsWith("_data")) $("status").textContent = `Downloading the model: ${Math.round(p.progress)}%`; };
+  const tokenizer = await AutoTokenizer.from_pretrained(MODEL);
+  const model = await AutoModelForCausalLM.from_pretrained(MODEL, { dtype: "q4", device: "webgpu", progress_callback });
+  return { tokenizer, model };
+}
+if (!navigator.gpu) { $("run").disabled = true; $("runnote").textContent = "This browser has no WebGPU, so the model cannot run here. The paste box below still works."; }
+$("run").onclick = async () => {
+  $("run").disabled = true;
+  try {
+    let tools; try { tools = JSON.parse($("tools").value); } catch { throw new Error("The tool definitions are not valid JSON."); }
+    $("status").textContent = loaded ? "Thinking…" : "Loading the model…";
+    const { tokenizer, model } = await (loaded ??= load());
+    $("status").textContent = "Thinking…";
+    const input = tokenizer.apply_chat_template([{ role: "user", content: $("msg").value }], { tools, add_generation_prompt: true, return_dict: true });
+    const out = await model.generate({ ...input, max_new_tokens: 160, do_sample: false });
+    show(tokenizer.batch_decode(out.slice(null, [input.input_ids.dims[1], null]), { skip_special_tokens: false })[0]);
+    $("status").textContent = "";
+  } catch (e) { loaded = undefined; $("status").textContent = "Could not run the model: " + (e.message || e); }
+  $("run").disabled = !navigator.gpu;
+};
+
+fetch("results/summary.json").then(r => r.json()).then(runs => {
+  const of = (k, n) => n ? `${Math.round(100 * k / n)}% (${k} of ${n})` : "none", t = document.createElement("table");
+  t.innerHTML = "<thead><tr><th>Model</th><th>One needed value left out: filled it in</th><th>Made-up values the check caught (all requests)</th><th>Values you gave, wrongly flagged</th></tr></thead>";
+  const body = t.createTBody();
+  for (const s of runs) {
+    const tr = body.insertRow();
+    for (const text of [s.model, of(s.oneMissing.invented, s.oneMissing.n), of(s.caught, s.invented), `${s.falseAlarms.length} of ${s.givenSent}`]) tr.insertCell().textContent = text;
+  }
+  $("measured").replaceChildren("On 171 requests written so that the answer is known. The first model is the one this page runs. The requests are near-copies of each other, so read these as rough.", t);
+  $("measured").className = "";
+}).catch(() => { $("measured").textContent = "The measured results are in RESULTS.md in the repository."; });
+</script>
+</html>

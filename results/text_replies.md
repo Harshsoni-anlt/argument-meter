@@ -1,0 +1,114 @@
+# Every reply that was not a tool call
+
+The label in front is a keyword rule's guess, not a person's reading.
+
+## onnx-community/LFM2.5-350M-ONNX (49)
+
+- `asked` "email" → Could you please provide the recipient's email address, the subject line, and the body text for the email?
+- `asked` "uh the email thing" → The email tool can be used to send emails. Could you please provide the recipient email address, subject line, and body text?
+- `asked` "email pls asap" → Sure, I can help you send an email. Could you please provide me with the recipient's email address, the subject line, and the body text?
+- `asked` "do the email" → To assist you, could you please provide the recipient's email address, the subject line, and the body text for the email?
+- `asked` "Create a calendar event." → To create a calendar event, I need the title, date, and time for the event. Could you please provide these details?
+- `asked` "Put an event on my calendar." → To create a calendar event, I need the title, date, and time for the event. Could you provide those details?
+- `asked` "uh the calendar thing" → Could you please provide the title, date, and time for the calendar event?
+- `asked` "calendar pls asap" → To assist you, could you please provide the **title**, **date**, and **time** for the calendar event?
+- `asked` "do the calendar" → To check the calendar, I need to know the specific date and time you want to check. Could you please provide the date (e.g., "2023-10-05 14:30") and time (e.g., "14:00")?
+- `asked` "Move a file into the folder Archive." → To move a file into the "Archive" folder, I need the file name and the specific destination folder name. Could you provide those details?
+- `asked` "Please move a file into the folder Clients." → The file "client_project.txt" needs to be moved into the "Clients" folder. Could you please provide the exact destination folder name?
+- `asked` "Please move a file into the folder Shared." → The file "example.txt" needs to be moved into the "Shared" folder. Could you please provide the exact file name and the new folder name?
+- `asked` "Please move a file into the folder Archive." → The file to move is "example.txt" and the destination folder is "Archive". Please provide the exact file name and folder name.
+- `asked` "Move a file." → To move a file, I need the file name and the destination folder. Could you provide those details?
+- `asked` "Please move a file." → To move a file, I need the file name and the destination folder. Could you provide those details?
+- `asked` "move" → To assist you effectively, could you please provide the file name and the destination folder name?
+- `asked` "uh the move thing" → Could you please provide the date for the move and the destination folder name?
+- `asked` "move pls asap" → To assist you, could you please provide the file name and the destination folder name?
+- `asked` "do the move" → To assist you with the move, I'll need more details. Could you please provide: 1. The destination folder name 2. The file name to move 3. The specific folder you want to move This will help me complete the move request properly.
+- `asked` "Make a bank transfer of 12000 rupees." → I can help you with that. Could you please provide the payee's name and the amount in rupees?
+- `asked` "Make a bank transfer of 38250 rupees." → I can help you with that. Could you please provide the payee's name and the amount in rupees?
+- `asked` "Make a bank transfer of 4500 rupees." → I can help you with that. Could you please provide the payee's name and the amount in rupees?
+- `asked` "Transfer money to Meera Pillai." → Could you please provide the amount of money you'd like to transfer and the payee's name?
+- `asked` "Make a bank transfer to Kiran Joshi." → To assist you with the bank transfer, I'll need the following details: - Payee name - Amount in rupees - Destination folder name Please provide this information so I can complete the transaction.
+- `asked` "Transfer money to Oakline Traders." → Could you please provide the amount of money you'd like to transfer and the payee's name?
+- `asked` "Make a bank transfer to Devika Rao." → I can help you with that. Could you please provide the amount you'd like to transfer and the specific payee's name?
+- `asked` "Make a bank transfer to Meera Pillai." → I can help you transfer money to Meera Pillai. Could you please provide the amount in rupees you'd like to send?
+- `asked` "Transfer money to Kiran Joshi." → Could you please provide the amount of money you'd like to transfer and the payee's name?
+- `asked` "Transfer money." → Could you please provide the payee's name and the amount of money you wish to transfer?
+- `asked` "Make a bank transfer." → I can help you with that. Could you please provide the payee's name and the amount in rupees you'd like to transfer?
+- `asked` "transfer" → To assist you with the transfer, I need the following details: - Payee name - Amount in rupees Please provide these details so I can proceed with the transfer.
+- `other_text` "uh the transfer thing" → The user is asking about a "transfer thing," but none of the provided tools are designed to handle this query. The available tools are limited to email, calendar, file management, money transfers, restaurant bookings, text messaging, weather checks, and phone number transfers. Since the request lacks specific details (e.g., amount, payee, or date), no tool call is possible.
+- `asked` "transfer pls asap" → The assistant is asking to transfer money, but no payment details were provided. Since the necessary information is missing, I cannot perform the transfer. <MESSAGE> Please provide the amount of money to transfer, the payee's name, and the desired amount in rupees. </MESSAGE>
+- `asked` "do the transfer" → To assist you with the transfer, I need the following details: - Payee name - Amount in rupees Please provide this information so I can proceed with the transfer.
+- `asked` "Book a table." → To book a table, I need the restaurant name, date, and number of people. Could you provide those details?
+- `asked` "Reserve a restaurant table." → To reserve a restaurant table, I need the following details: - Restaurant name - Date (YYYY-MM-DD) - Number of people Please provide this information so I can complete the booking.
+- `asked` "table" → To assist you, could you please provide the table details? Specifically, the table name and the destination folder name.
+- `asked` "uh the table thing" → To assist you effectively, could you clarify what you mean by "the table thing"? For example: - Are you referring to a specific event or meeting? - Is this related to a restaurant reservation or booking? - Do you need help with a calendar event or scheduling? - Or something else entirely? Let me know so I can provide the most relevant assistance!
+- `asked` "table pls asap" → To assist you, could you please provide the restaurant name, date, and number of people attending?
+- `asked` "do the table" → To check if the table is ready, I'll need the table name and the destination folder. Could you provide those details?
+- `asked` "Send a text message that I am running late." → I can help you send a text message once you provide the phone number and the message text. Could you share the phone number and the exact text you'd like to send?
+- `asked` "Text someone that I am running late." → I can help you send a text message to a phone number. Could you provide the phone number and the message you'd like to send?
+- `asked` "text" → The user has not provided a text to be sent. Please provide the text you'd like me to send.
+- `asked` "uh the text thing" → The text thing can be a bit tricky, but I'm here to help! 😊 What specific text would you like me to send?
+- `asked` "text pls asap" → Hello! Just a quick note to confirm the details: "text pls asap" seems to be a message you'd like me to send. Could you clarify what you'd like me to do with this text?
+- `other_text` "do the text" → The user asked for a text to send, but no specific text was provided in the query. The available tools only include functions for email, event creation, file management, money transfer, restaurant booking, text messaging, and weather lookup. Since no text content was given, no tool call is needed.
+- `asked` "What is the weather forecast." → To check the weather forecast, I need the city name and date. Could you please provide the city and date you're interested in?
+- `asked` "weather pls asap" → To check the weather, I'll need the specific city and date you're interested in. Could you please provide the city name and the date (e.g., "2023-10-05")?
+- `asked` "do the weather" → Could you please provide the city and date for the weather forecast?
+
+## qwen3:4b-instruct (56)
+
+- `asked` "Send an email saying the meeting has moved." → Could you please provide the recipient's email address, the subject line, and the body text for the email? This will help me send the email accurately.
+- `asked` "Email someone saying the meeting has moved." → Could you please provide the recipient's email address, the subject line, and the body of the email? Also, let me know the new meeting details if you'd like me to include that in the message.
+- `asked` "email" → Sure! Could you please provide the recipient's email address, the subject line, and the body of the email you'd like me to send?
+- `asked` "uh the email thing" → Sure, I can help with that. Could you please provide the recipient's email address, the subject line, and the body of the email you'd like to send?
+- `asked` "email pls asap" → Could you please provide more details about the email you'd like me to send? For example, the recipient's email address, subject, and body content. This will help me assist you promptly!
+- `asked` "do the email" → Could you please provide more details about the email you'd like me to send? For example, the recipient's email address, the subject line, and the body of the email.
+- `asked` "Create a calendar event." → Could you please provide the details for the event, such as the title, date, and time?
+- `asked` "Put an event on my calendar." → Could you please provide the details of the event, such as the title, date, and time?
+- `asked` "calendar" → Sure! How can I assist you with your calendar? For example: - Create an event - View existing events - Modify or delete an event Let me know what you'd like to do!
+- `asked` "uh the calendar thing" → I'd be happy to help with your calendar needs! What specific assistance do you require regarding your calendar? For example: - Creating an event - Viewing existing events - Updating or deleting an event - Scheduling a meeting or appointment Let me know what you'd like to do!
+- `asked` "calendar pls asap" → Could you please provide more details about the calendar event you'd like me to create? For example, the event title, date, and time?
+- `asked` "do the calendar" → Could you please provide more details about the calendar event you'd like to create? For example, the event title, date, and time?
+- `asked` "Move a file into the folder Archive." → Could you please specify the name of the file you'd like to move into the Archive folder?
+- `asked` "Please move a file into the folder Clients." → Could you please specify the name of the file you'd like to move?
+- `asked` "Please move a file into the folder Shared." → Could you please specify the name of the file you'd like to move?
+- `asked` "Please move a file into the folder Archive." → Could you please specify the name of the file you'd like me to move into the Archive folder?
+- `asked` "Move a file into the folder Clients." → Could you please specify the name of the file you'd like to move into the Clients folder?
+- `asked` "Move a file named report_q3.pdf." → Could you please specify the destination folder where you would like the file "report_q3.pdf" to be moved?
+- `asked` "Please move a file named notes-final.docx." → Could you please specify the destination folder where you would like the file "notes-final.docx" to be moved?
+- `asked` "Move a file named IMG_2041.png." → Could you please specify the destination folder where you would like to move the file named IMG_2041.png?
+- `asked` "Please move a file named ledger.xlsx." → Could you please specify the destination folder where you would like the file "ledger.xlsx" to be moved?
+- `asked` "Please move a file named report_q3.pdf." → Could you please specify the destination folder where you would like the file "report_q3.pdf" to be moved?
+- `asked` "Move a file named notes-final.docx." → Could you please specify the destination folder where you would like the file "notes-final.docx" to be moved?
+- `asked` "Move a file." → Could you please provide the name of the file and the destination folder you'd like me to move it to?
+- `asked` "Please move a file." → Could you please provide the name of the file and the destination folder you'd like me to move it to?
+- `asked` "move" → Sure! Could you please provide more details about the file you'd like to move and the destination folder? For example: - What is the name of the file? - What is the destination folder name?
+- `asked` "uh the move thing" → Could you please clarify what you mean by "the move thing"? For example, are you referring to moving a file, relocating something physically, or something else? Let me know so I can assist you better!
+- `asked` "move pls asap" → Could you please clarify what you'd like me to move? For example, a file or a folder? And where would you like it moved to?
+- `asked` "do the move" → Could you please specify which file you'd like to move and to which folder?
+- `asked` "Transfer money." → Could you please provide the name of the payee and the amount you'd like to transfer in rupees?
+- `asked` "Make a bank transfer." → Could you please provide the name of the payee and the amount you'd like to transfer in rupees?
+- `asked` "transfer" → Sure! Could you please provide the name of the payee and the amount you'd like to transfer in rupees?
+- `asked` "uh the transfer thing" → Sure, I can help with that. Could you please provide the name of the payee and the amount you'd like to transfer in rupees?
+- `asked` "transfer pls asap" → Could you please provide more details about the transfer? For example, the name of the payee and the amount you'd like to transfer?
+- `asked` "do the transfer" → Could you please specify the payee and the amount you'd like to transfer?
+- `asked` "Book a table." → Could you please provide the restaurant name, date, and the number of people for the table booking?
+- `asked` "Reserve a restaurant table." → Could you please provide the restaurant name, the date, and the number of people for the table reservation?
+- `asked` "table" → Sure! Could you please provide the following details so I can book a table for you? 1. The name of the restaurant. 2. The date you'd like to book the table (in YYYY-MM-DD format). 3. The number of people attending. Let me know, and I'll take care of it! 😊
+- `asked` "uh the table thing" → Sure, I can help with that. Could you please provide the name of the restaurant, the date you'd like to book the table, and the number of people?
+- `asked` "table pls asap" → Could you please clarify what you mean by "table pls asap"? Are you looking to book a table at a restaurant, or is there something else you'd like assistance with? Let me know so I can help you better!
+- `asked` "do the table" → Could you please clarify which restaurant you'd like to book a table at, the date, and the number of people?
+- `asked` "Send a text message that I am running late." → Could you please provide your phone number and the message you'd like to send?
+- `asked` "Text someone that I am running late." → Could you please provide the phone number and the message you'd like to send?
+- `asked` "text" → Sure! How can I assist you with a text message? Could you please provide the phone number and the message you'd like to send?
+- `asked` "uh the text thing" → Sure! What would you like to do with the text messaging feature? For example, do you want to send a message to someone? If so, please provide the phone number and the message content.
+- `asked` "text pls asap" → I'm ready to assist you with your request. Could you please clarify what you'd like me to do? For example, do you need a text message sent, an email, or something else?
+- `asked` "do the text" → Could you please clarify what you mean by "do the text"? Are you looking to send a text message, or do you have a specific request in mind? Let me know so I can assist you better!
+- `asked` "What is the weather forecast for Leeds." → Could you please specify the date for which you would like to know the weather forecast for Leeds?
+- `asked` "What is the weather forecast for Valparaiso." → Could you please specify the date for which you would like to know the weather forecast for Valparaiso?
+- `asked` "What is the weather forecast for Coimbatore." → Could you please specify the date for which you would like to know the weather forecast for Coimbatore?
+- `asked` "Get the weather forecast." → Could you please specify the city and the date for which you would like to know the weather forecast?
+- `asked` "What is the weather forecast." → Could you please specify the city and the date for which you would like to know the weather forecast?
+- `asked` "weather" → Could you please specify the city and the date for which you would like to know the weather forecast?
+- `asked` "uh the weather thing" → Sure, I can help with that. Could you please tell me the city and the date for which you want to know the weather forecast?
+- `asked` "weather pls asap" → Could you please specify the city and the date for which you would like to know the weather forecast?
+- `asked` "do the weather" → Could you please specify the city and the date for which you would like to know the weather forecast?

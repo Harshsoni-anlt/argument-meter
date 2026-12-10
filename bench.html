@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Argument meter: bench run</title>
+<pre id="o">loading the model…</pre>
+<script type="module">
+// Runs the whole prompt set through one in-browser model and hands the raw replies to scripts/run_browser.mjs.
+//   bench.html?model=onnx-community/LFM2.5-350M-ONNX&dtype=q4&tools=flat
+import { AutoModelForCausalLM, AutoTokenizer } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
+import { cases, schema } from "./src/cases.js";
+const q = new URLSearchParams(location.search), o = document.getElementById("o");
+const post = body => fetch("/result", { method: "POST", body: JSON.stringify(body) });
+try {
+  const id = q.get("model"), dtype = q.get("dtype") || "q4";
+  const tools = q.get("tools") === "flat" ? schema().map(t => t.function) : schema();
+  const tokenizer = await AutoTokenizer.from_pretrained(id);
+  const model = await AutoModelForCausalLM.from_pretrained(id, { dtype, device: "webgpu" });
+  const rows = [];
+  for (const c of cases()) {
+    const input = tokenizer.apply_chat_template([{ role: "user", content: c.message }], { tools, add_generation_prompt: true, return_dict: true });
+    const out = await model.generate({ ...input, max_new_tokens: 160, do_sample: false });
+    rows.push({ id: c.id, reply: tokenizer.batch_decode(out.slice(null, [input.input_ids.dims[1], null]), { skip_special_tokens: false })[0] });
+    o.textContent = `${rows.length} of ${cases().length}`;
+  }
+  await post({ model: id, runner: `transformers.js 4.3.2 in Chromium, WebGPU, dtype ${dtype}, tools in the ${q.get("tools") === "flat" ? "flat" : "nested"} shape, greedy, 160 new tokens at most, first tool call scored`, date: new Date().toLocaleDateString("en-CA"), rows });
+  o.textContent = "done";
+} catch (e) { await post({ error: String(e && e.stack || e).slice(0, 800) }); o.textContent = String(e); }
+</script>

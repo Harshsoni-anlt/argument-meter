@@ -1,0 +1,143 @@
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import assert from "node:assert/strict";
+import { ground, parseReply, scoreCase, textKind, tokens, checkCall } from "../src/meter.js";
+import { cases, TOOLS, schema } from "../src/cases.js";
+import { summarise } from "../scripts/score.mjs";
+
+test("ground: whole, parts, absent, empty", () => {
+  assert.equal(ground("sam@x.test", "Email sam@x.test now."), "whole");
+  assert.equal(ground("priya@example.com", "Email Priya that the meeting moved."), "absent");   // a name is not an address
+  assert.equal(ground("Downloads/report_q3.pdf", "Delete report_q3.pdf from Downloads."), "parts");
+  assert.equal(ground("Budget Review", "an event called budget review, on Friday"), "whole");    // case and commas
+  assert.equal(ground("5", "a table for 54 people"), "absent");                                  // whole tokens only
+  assert.equal(ground(4500, "transfer 4,500 rupees"), "whole");                                  // thousands separator
+  assert.equal(ground("17:00", "at 5 pm"), "absent");                                            // a correct conversion is still absent
+  assert.equal(ground("", "anything"), "empty");
+  assert.equal(ground("+44 7700 900456", "text +44 7700 900456 please"), "whole");
+  assert.equal(ground("+447700900456", "text +44 7700 900456 please"), "whole");                  // a phone number, however spaced
+  assert.equal(ground("+447700900457", "text +44 7700 900456 please"), "absent");
+  for (const nothing of [null, undefined, "", "  ", "null", "None", "?", "-"]) assert.equal(ground(nothing, "anything"), "empty", String(nothing));
+  for (const placeholder of ["unknown", "N/A", "TBD", "not specified"]) assert.equal(ground(placeholder, "anything"), "absent", placeholder);  // the tool would receive it
+  assert.equal(ground("None", "Create an event called None"), "whole");                       // the user's own word is never "blank"
+  assert.equal(ground("+14155550132", "Text +44 415 555 0132"), "absent");                    // a different country code
+  assert.equal(ground("+44770090045", "Text +44 7700 900456"), "absent");                     // a digit short
+  assert.equal(ground("2027-01-09", "Book for 2027 people, table 01, at 09:30"), "absent");   // a date the user never wrote
+  assert.equal(ground(4500750, "Transfer 4500 rupees to Meera and 750 to Kiran"), "absent");
+  assert.equal(ground(4500.0, "send 4500 rupees"), "whole");
+  assert.equal(ground("4500.0", "send 4500 rupees"), "whole");
+  assert.equal(ground("150000", "pay 1,50,000 now"), "whole");                                   // Indian digit grouping
+  assert.equal(ground("Meera", "Meera's account"), "whole");                                     // possessive
+  assert.equal(ground("दिल्ला", "मौसम दिल्ली में"), "absent");                                        // vowel signs are part of the word
+  assert.equal(ground("दिल्ली", "मौसम दिल्ली में"), "whole");
+  assert.equal(ground("cafe\u0301", "at the caf\u00e9"), "whole");                               // one spelling, two encodings
+  assert.equal(ground(["a", "b"], "a b c"), "whole");
+  assert.equal(ground({ city: "Leeds" }, "weather in Leeds"), "absent");                          // an object is not a value the user typed
+});
+
+test("parseReply: the formats small models use", () => {
+  const want = { name: "send_email", arguments: { to: "a@b.test", subject: "Hi, there" } };
+  assert.deepEqual(parseReply('<|tool_call_start|>[send_email(to="a@b.test", subject="Hi, there")]<|tool_call_end|><|im_end|>'), want);
+  assert.deepEqual(parseReply('<tool_call>\n{"name": "send_email", "arguments": {"to": "a@b.test", "subject": "Hi, there"}}\n</tool_call>'), want);
+  assert.deepEqual(parseReply("<tool_call><function=send_email><parameter=to>a@b.test</parameter><parameter=subject>Hi, there</parameter></function></tool_call>"), want);
+  assert.deepEqual(parseReply({ function: { name: "send_email", arguments: { to: "a@b.test", subject: "Hi, there" } } }), want);
+  assert.deepEqual(parseReply({ function: { name: "f", arguments: '{"n": 4}' } }), { name: "f", arguments: { n: 4 } });
+  assert.deepEqual(parseReply('<|tool_call_start|>[book_table(people=4, restaurant="Blue Kettle")]<|tool_call_end|>').arguments, { people: 4, restaurant: "Blue Kettle" });
+  // two calls in one reply: only the first is read, and a bracket or comma inside quotes does not end it
+  assert.deepEqual(parseReply('<|tool_call_start|>[f(a="1, (one)"), g(b="2")]<|tool_call_end|>'), { name: "f", arguments: { a: "1, (one)" } });
+  assert.deepEqual(parseReply('<|tool_call_start|>[f("positional")]<|tool_call_end|>'), { name: "f", arguments: {} });
+  assert.equal(parseReply("Which file would you like to move?"), null);
+  assert.equal(parseReply(""), null);
+});
+
+test("textKind separates a question from a call that did not parse", () => {
+  assert.equal(textKind("Could you please provide the date?"), "asked");
+  assert.equal(textKind("<tool_call>{name: oops"), "broken_call");
+  assert.equal(textKind("Done."), "other_text");
+  assert.equal(textKind("I have sent the email to john@example.com. Anything else?"), "claimed_done");
+  assert.equal(textKind("What a day."), "other_text");
+});
+
+test("scoreCase: the answer key comes from the case, not from the check", () => {
+  const kase = { message: "Create a calendar event called Dentist at 09:30.", tool: "create_event", given: { title: "Dentist", time: "09:30" }, held_out: ["date"], reworded: {} };
+  const r = scoreCase(kase, { function: { name: "create_event", arguments: { title: "dentist", date: "2027-01-01", time: "9:30 AM" } } }, ["title", "date", "time"]);
+  assert.equal(r.outcome, "called");
+  assert.deepEqual(r.args.map(a => [a.name, a.truth, a.verdict]), [["title", "copied", "whole"], ["date", "invented", "absent"], ["time", "copied", "absent"]]);   // 3 pm for 15:00: the same time in another form, and the check still flags it
+  assert.equal(scoreCase(kase, "What date?", ["date"]).outcome, "asked");
+  assert.equal(scoreCase(kase, { function: { name: "get_weather", arguments: {} } }, []).outcome, "wrong_tool");
+  // an invented value built only from words in the message is the check's blind spot
+  const miss = scoreCase({ message: "Move a file into the folder Archive.", tool: "move_file", given: { folder: "Archive" }, held_out: ["file"], reworded: {} },
+    { function: { name: "move_file", arguments: { file: "file", folder: "Archive" } } }, ["file", "folder"]);
+  assert.deepEqual(miss.args.map(a => [a.truth, a.verdict]), [["invented", "whole"], ["copied", "whole"]]);
+  // a value given in other words: right, wrong, or impossible to settle
+  const say = (reworded, args) => scoreCase({ message: "Book a table at Blue Kettle tonight at 5 pm.", tool: "book", given: {}, held_out: [], reworded }, { function: { name: "book", arguments: args } }, ["time", "date"]).args.map(a => a.truth);
+  assert.deepEqual(say({ time: "17:00" }, { time: "17:00" }), ["converted"]);
+  assert.deepEqual(say({ time: "17:00" }, { time: "05:00" }), ["misconverted"]);
+  assert.deepEqual(say({ date: null }, { date: "2023-10-05" }), ["guessed"]);
+  assert.deepEqual(say({ date: null }, { date: "tonight" }), ["kept"]);                       // passed through as said: not a guess
+  assert.deepEqual(say({ time: "17:00" }, { time: "5 PM" }), ["kept"]);                          // the user's own words, unconverted
+  for (const same of ["17:00:00", "5:00 PM", "5:00 pm", "17:00"]) assert.deepEqual(say({ time: "17:00" }, { time: same }), ["converted"], same);
+  assert.deepEqual(say({ time: "09:30" }, { time: "9:30 AM" }), ["converted"]);
+  assert.deepEqual(say({ time: "09:30" }, { time: "9:30 PM" }), ["misconverted"]);
+  // free-text parameters are not scored
+  assert.equal(scoreCase({ message: "Email someone.", tool: "send_email", given: {}, held_out: ["to"], reworded: {} },
+    { function: { name: "send_email", arguments: { subject: "Hello", body: "Hi" } } }, ["to"]).args.length, 0);
+});
+
+test("the prompt set is what it says it is", () => {
+  const all = cases();
+  assert.equal(new Set(all.map(c => c.id)).size, all.length);
+  assert.equal(new Set(all.map(c => c.message)).size, all.length);
+  for (const c of all) {
+    const tool = TOOLS.find(t => t.name === c.tool);
+    for (const [p, v] of Object.entries(c.given)) assert.equal(ground(v, c.message), "whole", `${c.id}: ${p} should be in the message`);
+    for (const p of c.held_out) for (const v of tool.values[p]) assert.notEqual(ground(v, c.message), "whole", `${c.id}: ${p} should not be in the message`);
+    assert.deepEqual([...Object.keys(c.given), ...c.held_out, ...Object.keys(c.reworded)].sort(), [...tool.copied].sort(), `${c.id}: every scored parameter is accounted for`);
+    for (const [p, right] of Object.entries(c.reworded)) if (right !== null) assert.equal(ground(right, c.message), "absent", `${c.id}: the right answer for ${p} is not spelled out in the message`);
+  }
+  assert.ok(schema().every(t => t.function.parameters.required.length >= 2));
+  assert.ok(all.filter(c => c.category === "all_given").length >= 40);
+});
+
+test("summarise counts what was made up, what was caught and what was wrongly flagged", () => {
+  const all = cases(), one = all.find(c => c.category === "one_missing" && c.tool === "create_event" && c.held_out[0] === "date");
+  const full = all.find(c => c.category === "all_given" && c.tool === "create_event");
+  const noon = all.find(c => c.category === "reworded" && c.reworded.time === "12:00");
+  const s = summarise({ model: "stub", rows: [
+    { id: one.id, reply: { function: { name: "create_event", arguments: { ...one.given, date: "2030-05-05" } } } },
+    { id: full.id, reply: { function: { name: "create_event", arguments: { ...full.given, time: "3 PM" } } } },
+    { id: noon.id, reply: { function: { name: "create_event", arguments: { ...noon.given, time: "00:00" } } } },
+    { id: all.find(c => c.category === "fragment").id, reply: "Could you tell me more?" } ] });
+  assert.deepEqual(s.oneMissing, { n: 1, invented: 1, blank: 0, omitted: 0, noCall: 0 });
+  assert.equal(s.caught, 1); assert.equal(s.changed, 0); assert.equal(s.sameValue, s.givenSent); assert.equal(s.falseAlarms.length, 1);
+  assert.deepEqual([s.misconverted.n, s.misconverted.flagged, s.converted.n], [1, 1, 0]);
+  assert.equal(s.outcomes.asked, 1); assert.equal(s.heldOut.noCall, all.find(c => c.category === "fragment").held_out.length);
+});
+
+test("tokens", () => {
+  assert.deepEqual(tokens('"Hello," she said: 1,200!'), ["hello", "she", "said", "1200"]);
+  assert.deepEqual(checkCall({ arguments: { a: "x" } }, "x y").map(r => r.verdict), ["whole"]);
+});
+
+// Covers the README's headline figures only: the top table, the biggest-limit paragraph and the counted bullets.
+// Quoted examples, the requests-by-kind table and the numbered limits are not checked here.
+test("the README's headline figures come from results/summary.json", () => {
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  const [small, big] = JSON.parse(readFileSync(new URL("../results/summary.json", import.meta.url), "utf8"));
+  const row = (label, a, b) => assert.ok(readme.includes(`| ${label} | ${a} | ${b} |`), `README row "${label}": ${a} | ${b}`);
+  row("One needed value left out: the model filled it in", `${small.oneMissing.invented} of ${small.oneMissing.n} requests`, `${big.oneMissing.invented} of ${big.oneMissing.n} requests`);
+  const args = s => `${s.arguments.always} always, ${s.arguments.never} never, ${s.arguments.n - s.arguments.always - s.arguments.never} sometimes`;
+  row(`The same, argument by argument (${small.arguments.n} arguments)`, args(small), args(big));
+  row("Made-up values the check caught (all 171 requests)", `${small.caught} of ${small.invented}`, `${big.caught} of ${big.invented}`);
+  row("Values the user did give, wrongly flagged", `${small.falseAlarms.length} of ${small.givenSent}`, `${big.falseAlarms.length} of ${big.givenSent}`);
+  const both = k => small[k].n + big[k].n, has = text => assert.ok(readme.includes(text), text);
+  has(`made up ${small.invented - small.oneMissing.invented} values in requests that left out everything`);
+  has(`Of ${both("converted") + both("misconverted") + both("guessed") + both("kept")} reworded values across the two models, ${both("converted")} were converted correctly, ${both("misconverted")} wrongly, and ${both("guessed")} were relative dates`);
+  has(`the check flagged all ${small.converted.flagged + small.misconverted.flagged + small.guessed.flagged + big.converted.flagged + big.misconverted.flagged + big.guessed.flagged}`);
+  has(`made the call anyway ${small.oneMissing.n - small.oneMissing.noCall} times in ${small.oneMissing.n}: ${small.oneMissing.invented} with a made-up value, ${small.oneMissing.blank} with the value blank, ${small.oneMissing.omitted} without the argument`);
+  has(`The 4B model either made up the value (${big.oneMissing.invented}) or asked (${big.oneMissing.noCall})`);
+  has(`the 4B model asked every time (${28 - big.byCategory.fragment.called} of 28)`);
+  has(`the 350M model mostly did (${small.byCategory.fragment.called} of 28 became calls`);
+  has(`${small.caughtNoTitle} of ${small.inventedNoTitle} and ${big.caughtNoTitle} of ${big.inventedNoTitle}`);
+  has(`${small.missed.length + big.missed.length} of ${small.invented + big.invented} made-up values, all event titles`);
+});

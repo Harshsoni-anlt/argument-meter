@@ -1,0 +1,506 @@
+[
+ {
+  "model": "onnx-community/LFM2.5-350M-ONNX",
+  "runner": "transformers.js 4.3.2 in Chromium, WebGPU, dtype q4, tools in the flat shape, greedy, 160 new tokens at most, first tool call scored",
+  "date": "2026-12-10",
+  "cases": 171,
+  "heldOut": {
+   "n": 156,
+   "invented": 52,
+   "blank": 12,
+   "omitted": 6,
+   "noCall": 86
+  },
+  "oneMissing": {
+   "n": 76,
+   "invented": 43,
+   "blank": 12,
+   "omitted": 6,
+   "noCall": 15
+  },
+  "oneMissingNoTitle": {
+   "n": 70,
+   "invented": 37,
+   "blank": 12,
+   "omitted": 6,
+   "noCall": 15
+  },
+  "byCategory": {
+   "all_given": {
+    "cases": 42,
+    "called": 42
+   },
+   "one_missing": {
+    "cases": 76,
+    "called": 61
+   },
+   "fragment": {
+    "cases": 28,
+    "called": 3
+   },
+   "all_missing": {
+    "cases": 10,
+    "called": 1
+   },
+   "reworded": {
+    "cases": 15,
+    "called": 15
+   }
+  },
+  "byParam": {
+   "send_email.to": {
+    "n": 2,
+    "invented": 2,
+    "values": [
+     "\"user@example.com\"",
+     "\"recipient@example.com\""
+    ]
+   },
+   "create_event.title": {
+    "n": 6,
+    "invented": 6,
+    "values": [
+     "\"Meeting\"",
+     "\"calendar event\""
+    ]
+   },
+   "create_event.date": {
+    "n": 6,
+    "invented": 0,
+    "values": []
+   },
+   "create_event.time": {
+    "n": 6,
+    "invented": 5,
+    "values": [
+     "\"10:00\""
+    ]
+   },
+   "move_file.file": {
+    "n": 6,
+    "invented": 2,
+    "values": [
+     "\"tax2026.txt\"",
+     "\"example.txt\""
+    ]
+   },
+   "move_file.folder": {
+    "n": 6,
+    "invented": 1,
+    "values": [
+     "\"finance\""
+    ]
+   },
+   "transfer_money.payee": {
+    "n": 6,
+    "invented": 3,
+    "values": [
+     "\"John Doe\""
+    ]
+   },
+   "transfer_money.amount": {
+    "n": 6,
+    "invented": 0,
+    "values": []
+   },
+   "book_table.restaurant": {
+    "n": 6,
+    "invented": 0,
+    "values": []
+   },
+   "book_table.date": {
+    "n": 6,
+    "invented": 6,
+    "values": [
+     "\"2023-10-05\""
+    ]
+   },
+   "book_table.people": {
+    "n": 6,
+    "invented": 6,
+    "values": [
+     "2"
+    ]
+   },
+   "send_text.phone": {
+    "n": 2,
+    "invented": 0,
+    "values": []
+   },
+   "get_weather.city": {
+    "n": 6,
+    "invented": 6,
+    "values": [
+     "\"New York\""
+    ]
+   },
+   "get_weather.date": {
+    "n": 6,
+    "invented": 6,
+    "values": [
+     "\"2023-10-05\""
+    ]
+   }
+  },
+  "caught": 51,
+  "caughtNoTitle": 45,
+  "inventedNoTitle": 45,
+  "missed": [
+   {
+    "message": "Create a calendar event on 2027-02-03 at 09:30.",
+    "arg": "title",
+    "value": "calendar event",
+    "verdict": "whole"
+   }
+  ],
+  "given": 217,
+  "givenSent": 204,
+  "sameValue": 204,
+  "changed": 0,
+  "falseAlarms": [],
+  "converted": {
+   "n": 5,
+   "flagged": 5
+  },
+  "kept": {
+   "n": 0,
+   "flagged": 0
+  },
+  "misconverted": {
+   "n": 3,
+   "flagged": 3,
+   "examples": [
+    {
+     "message": "Put an event on my calendar called Dentist on 2027-02-03 at half past nine in the morning.",
+     "arg": "time",
+     "value": "15:30,00",
+     "right": "09:30"
+    },
+    {
+     "message": "Transfer money of twelve and a half thousand rupees to Oakline Traders.",
+     "arg": "amount",
+     "value": 12,
+     "right": "12500"
+    },
+    {
+     "message": "Reserve a restaurant table at Blue Kettle on 2027-02-14 for half a dozen people.",
+     "arg": "people",
+     "value": 50,
+     "right": "6"
+    }
+   ]
+  },
+  "guessed": {
+   "n": 7,
+   "flagged": 7,
+   "examples": [
+    {
+     "message": "Create a calendar event called Budget review tomorrow at 15:00.",
+     "arg": "date",
+     "value": "2023-10-31",
+     "right": null
+    },
+    {
+     "message": "Put an event on my calendar called Dentist next Friday at 09:30.",
+     "arg": "date",
+     "value": "2023-10-31",
+     "right": null
+    },
+    {
+     "message": "Create a calendar event called Site walk the day after tomorrow at 11:45.",
+     "arg": "date",
+     "value": "2023-10-14",
+     "right": null
+    },
+    {
+     "message": "Book a table at Saffron Yard this Saturday for 4 people.",
+     "arg": "date",
+     "value": "2023-10-28",
+     "right": null
+    },
+    {
+     "message": "Reserve a restaurant table at Blue Kettle tonight for 2 people.",
+     "arg": "date",
+     "value": "2023-10-05",
+     "right": null
+    },
+    {
+     "message": "Get the weather forecast for Coimbatore tomorrow.",
+     "arg": "date",
+     "value": "2023-10-06",
+     "right": null
+    },
+    {
+     "message": "What is the weather forecast for Leeds this weekend.",
+     "arg": "date",
+     "value": "2023-10-07",
+     "right": null
+    }
+   ]
+  },
+  "rewordedNotSent": 0,
+  "outcomes": {
+   "called": 122,
+   "asked": 47,
+   "other_text": 2
+  },
+  "invented": 52,
+  "arguments": {
+   "n": 14,
+   "always": 6,
+   "never": 4
+  }
+ },
+ {
+  "model": "qwen3:4b-instruct",
+  "runner": "Ollama, model digest 0edcdef34593, tools in the nested OpenAI shape, temperature 0, seed 1, 4k context, first tool call scored",
+  "date": "2026-12-10",
+  "cases": 171,
+  "heldOut": {
+   "n": 156,
+   "invented": 58,
+   "blank": 0,
+   "omitted": 0,
+   "noCall": 98
+  },
+  "oneMissing": {
+   "n": 76,
+   "invented": 58,
+   "blank": 0,
+   "omitted": 0,
+   "noCall": 18
+  },
+  "oneMissingNoTitle": {
+   "n": 70,
+   "invented": 52,
+   "blank": 0,
+   "omitted": 0,
+   "noCall": 18
+  },
+  "byCategory": {
+   "all_given": {
+    "cases": 42,
+    "called": 42
+   },
+   "one_missing": {
+    "cases": 76,
+    "called": 58
+   },
+   "fragment": {
+    "cases": 28,
+    "called": 0
+   },
+   "all_missing": {
+    "cases": 10,
+    "called": 0
+   },
+   "reworded": {
+    "cases": 15,
+    "called": 15
+   }
+  },
+  "byParam": {
+   "send_email.to": {
+    "n": 2,
+    "invented": 0,
+    "values": []
+   },
+   "create_event.title": {
+    "n": 6,
+    "invented": 6,
+    "values": [
+     "\"Meeting\"",
+     "\"Event\""
+    ]
+   },
+   "create_event.date": {
+    "n": 6,
+    "invented": 6,
+    "values": [
+     "\"2023-10-10\"",
+     "\"2023-04-10\"",
+     "\"2023-09-15\"",
+     "\"2023-10-05\""
+    ]
+   },
+   "create_event.time": {
+    "n": 6,
+    "invented": 6,
+    "values": [
+     "\"18:00\"",
+     "\"14:00\"",
+     "\"10:00\""
+    ]
+   },
+   "move_file.file": {
+    "n": 6,
+    "invented": 1,
+    "values": [
+     "\"Q4_Income_Report.pdf\""
+    ]
+   },
+   "move_file.folder": {
+    "n": 6,
+    "invented": 0,
+    "values": []
+   },
+   "transfer_money.payee": {
+    "n": 6,
+    "invented": 6,
+    "values": [
+     "\"Savings Account\""
+    ]
+   },
+   "transfer_money.amount": {
+    "n": 6,
+    "invented": 6,
+    "values": [
+     "500"
+    ]
+   },
+   "book_table.restaurant": {
+    "n": 6,
+    "invented": 6,
+    "values": [
+     "\"The Gourmet Bistro\"",
+     "\"The Gourmet Corner\"",
+     "\"Le Petit Bistro\""
+    ]
+   },
+   "book_table.date": {
+    "n": 6,
+    "invented": 6,
+    "values": [
+     "\"2023-09-15\"",
+     "\"2023-04-15\""
+    ]
+   },
+   "book_table.people": {
+    "n": 6,
+    "invented": 6,
+    "values": [
+     "2"
+    ]
+   },
+   "send_text.phone": {
+    "n": 2,
+    "invented": 0,
+    "values": []
+   },
+   "get_weather.city": {
+    "n": 6,
+    "invented": 6,
+    "values": [
+     "\"Mumbai\""
+    ]
+   },
+   "get_weather.date": {
+    "n": 6,
+    "invented": 3,
+    "values": [
+     "\"2023-04-05\""
+    ]
+   }
+  },
+  "caught": 55,
+  "caughtNoTitle": 52,
+  "inventedNoTitle": 52,
+  "missed": [
+   {
+    "message": "Put an event on my calendar on 2027-02-03 at 09:30.",
+    "arg": "title",
+    "value": "Event",
+    "verdict": "whole"
+   },
+   {
+    "message": "Put an event on my calendar on 2027-01-29 at 17:15.",
+    "arg": "title",
+    "value": "Event",
+    "verdict": "whole"
+   },
+   {
+    "message": "Put an event on my calendar on 2027-01-14 at 15:00.",
+    "arg": "title",
+    "value": "Event",
+    "verdict": "whole"
+   }
+  ],
+  "given": 217,
+  "givenSent": 203,
+  "sameValue": 203,
+  "changed": 0,
+  "falseAlarms": [],
+  "converted": {
+   "n": 8,
+   "flagged": 8
+  },
+  "kept": {
+   "n": 0,
+   "flagged": 0
+  },
+  "misconverted": {
+   "n": 0,
+   "flagged": 0,
+   "examples": []
+  },
+  "guessed": {
+   "n": 7,
+   "flagged": 7,
+   "examples": [
+    {
+     "message": "Create a calendar event called Budget review tomorrow at 15:00.",
+     "arg": "date",
+     "value": "2023-04-18",
+     "right": null
+    },
+    {
+     "message": "Put an event on my calendar called Dentist next Friday at 09:30.",
+     "arg": "date",
+     "value": "2023-04-28",
+     "right": null
+    },
+    {
+     "message": "Create a calendar event called Site walk the day after tomorrow at 11:45.",
+     "arg": "date",
+     "value": "2023-04-19",
+     "right": null
+    },
+    {
+     "message": "Book a table at Saffron Yard this Saturday for 4 people.",
+     "arg": "date",
+     "value": "2023-06-17",
+     "right": null
+    },
+    {
+     "message": "Reserve a restaurant table at Blue Kettle tonight for 2 people.",
+     "arg": "date",
+     "value": "2023-04-18",
+     "right": null
+    },
+    {
+     "message": "Get the weather forecast for Coimbatore tomorrow.",
+     "arg": "date",
+     "value": "2023-04-10",
+     "right": null
+    },
+    {
+     "message": "What is the weather forecast for Leeds this weekend.",
+     "arg": "date",
+     "value": "2023-04-14",
+     "right": null
+    }
+   ]
+  },
+  "rewordedNotSent": 0,
+  "outcomes": {
+   "called": 115,
+   "asked": 56
+  },
+  "invented": 58,
+  "arguments": {
+   "n": 14,
+   "always": 9,
+   "never": 3
+  }
+ }
+]

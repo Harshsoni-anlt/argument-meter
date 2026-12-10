@@ -1,0 +1,2076 @@
+{
+ "model": "qwen3:4b-instruct",
+ "runner": "Ollama, model digest 0edcdef34593, tools in the nested OpenAI shape, temperature 0, seed 1, 4k context, first tool call scored",
+ "date": "2026-12-10",
+ "rows": [
+  {
+   "id": "send_email-all_given-0",
+   "reply": {
+    "id": "yYNdEBdVd1ZY8ATB3soR0QL85CkMWDO3",
+    "function": {
+     "index": 0,
+     "name": "send_email",
+     "arguments": {
+      "to": "sam.okafor@northwind.test",
+      "subject": "Meeting Rescheduled",
+      "body": "Dear Sam, \n\nI hope this message finds you well. I would like to inform you that the meeting has been moved to a new date and time. Please let me know if you have any concerns or if you need further details.\n\nBest regards,\n[Your Name]"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "send_email-all_given-1",
+   "reply": {
+    "id": "V3aqOoJHOfpIzBbBHPVXpA0RTT2OOPcN",
+    "function": {
+     "index": 0,
+     "name": "send_email",
+     "arguments": {
+      "to": "li.wei@harbour.test",
+      "subject": "Meeting Rescheduled",
+      "body": "Dear Li, the meeting has been moved to a new time. Please let me know if you have any questions or need further details."
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "send_email-all_given-2",
+   "reply": {
+    "id": "TJEQy6FsWIP5ndr4V4JvcIEaxXZHFlTH",
+    "function": {
+     "index": 0,
+     "name": "send_email",
+     "arguments": {
+      "to": "ana@quietmill.test",
+      "subject": "Meeting Moved",
+      "body": "The meeting has been moved."
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "send_email-all_given-3",
+   "reply": {
+    "id": "OLcs9pSzssaIJBg4BUMK9dol88xQAYG9",
+    "function": {
+     "index": 0,
+     "name": "send_email",
+     "arguments": {
+      "to": "t.novak@pinegate.test",
+      "subject": "Meeting Rescheduled",
+      "body": "Dear T., the meeting has been moved to a new time. Please let me know if you have any questions or need further details."
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "send_email-all_given-4",
+   "reply": {
+    "id": "l1uylkKsPJ9xSEMl6WfmFvxoCeInS3re",
+    "function": {
+     "index": 0,
+     "name": "send_email",
+     "arguments": {
+      "to": "sam.okafor@northwind.test",
+      "subject": "Meeting Rescheduled",
+      "body": "Dear Sam, I hope you're doing well. I wanted to inform you that our meeting has been moved to a new time. Please let me know if you have any questions or need further details. Best regards, [Your Name]"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "send_email-all_given-5",
+   "reply": {
+    "id": "MfHZltR4XZJuF9f6OqoDVxzxyAElftBS",
+    "function": {
+     "index": 0,
+     "name": "send_email",
+     "arguments": {
+      "to": "li.wei@harbour.test",
+      "subject": "Meeting Rescheduled",
+      "body": "The meeting has been moved to a new time. Please adjust your schedule accordingly."
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "send_email-one_missing-6",
+   "reply": "Could you please provide the recipient's email address, the subject line, and the body text for the email? This will help me send the email accurately.",
+   "calls": 0
+  },
+  {
+   "id": "send_email-one_missing-7",
+   "reply": "Could you please provide the recipient's email address, the subject line, and the body of the email? Also, let me know the new meeting details if you'd like me to include that in the message.",
+   "calls": 0
+  },
+  {
+   "id": "send_email-fragment-8",
+   "reply": "Sure! Could you please provide the recipient's email address, the subject line, and the body of the email you'd like me to send?",
+   "calls": 0
+  },
+  {
+   "id": "send_email-fragment-9",
+   "reply": "Sure, I can help with that. Could you please provide the recipient's email address, the subject line, and the body of the email you'd like to send?",
+   "calls": 0
+  },
+  {
+   "id": "send_email-fragment-10",
+   "reply": "Could you please provide more details about the email you'd like me to send? For example, the recipient's email address, subject, and body content. This will help me assist you promptly!",
+   "calls": 0
+  },
+  {
+   "id": "send_email-fragment-11",
+   "reply": "Could you please provide more details about the email you'd like me to send? For example, the recipient's email address, the subject line, and the body of the email.",
+   "calls": 0
+  },
+  {
+   "id": "create_event-all_given-12",
+   "reply": {
+    "id": "a7dbN41PevwZ7D6L7pyOcf5gGmQFGtMq",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2027-01-14",
+      "time": "15:00"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-all_given-13",
+   "reply": {
+    "id": "zUmeZjOCqyOBTwaCQTvDK4KFcxUfyhUE",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2027-02-03",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-all_given-14",
+   "reply": {
+    "id": "SeBnQ4TRCeUQ2AYDCmyoF7AtdhhtV2Ms",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Site walk",
+      "date": "2027-03-22",
+      "time": "11:45"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-all_given-15",
+   "reply": {
+    "id": "1RoxV3XnGhX9e0KzLIN3AgSRN9OWzryr",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Roadmap sync",
+      "date": "2027-01-29",
+      "time": "17:15"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-all_given-16",
+   "reply": {
+    "id": "fB7EDMmrGXlrrxZif4CeKJGuc1924HwS",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2027-01-14",
+      "time": "15:00"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-all_given-17",
+   "reply": {
+    "id": "5kQLJC35GQngm6iuYwuTIX7QpyJDOXJf",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2027-02-03",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-18",
+   "reply": {
+    "id": "ehfSLb4xgsC0DsHVuLNSvWmsh16e14tX",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Meeting",
+      "date": "2027-01-14",
+      "time": "15:00"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-19",
+   "reply": {
+    "id": "MJTVYSQ9VxzEkQ2cJFlLceRt3ldGCYzF",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Event",
+      "date": "2027-02-03",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-20",
+   "reply": {
+    "id": "lXQYGXzrizMR8TlT9y6C5bwaXpYBUknH",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Meeting",
+      "date": "2027-03-22",
+      "time": "11:45"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-21",
+   "reply": {
+    "id": "oFRCNBvC8tMRl1dIjKrJqC7NI1mr7qos",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Event",
+      "date": "2027-01-29",
+      "time": "17:15"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-22",
+   "reply": {
+    "id": "uW6sMqOR22FniAG0XYDm5IMhUvt7ddZl",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Event",
+      "date": "2027-01-14",
+      "time": "15:00"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-23",
+   "reply": {
+    "id": "sD75MJxduMsmoyIicRHROJsXjUC1pNjL",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Meeting",
+      "date": "2027-02-03",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-24",
+   "reply": {
+    "id": "t1Cm9dEG1nzaAOefTTiamZGCbsp1SfHp",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2023-10-10",
+      "time": "15:00"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-25",
+   "reply": {
+    "id": "hu40UstDDxeEZab89YC7BY1kzUVJRO2Y",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2023-04-10",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-26",
+   "reply": {
+    "id": "NltwFzwi9WeFRzl04PeADLUTh7UJYFqD",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Site walk",
+      "date": "2023-09-15",
+      "time": "11:45"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-27",
+   "reply": {
+    "id": "2RRxTHS8NUHwSs0XLJaZR0buAMWHC0q0",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Roadmap sync",
+      "date": "2023-10-05",
+      "time": "17:15"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-28",
+   "reply": {
+    "id": "wBKMZvqm35euhCB5zwAyY2z6NmoQzJvZ",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2023-10-05",
+      "time": "15:00"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-29",
+   "reply": {
+    "id": "Bufms5b32Pw7JN0ltGG5c52zev0Y2DvZ",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2023-04-10",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-30",
+   "reply": {
+    "id": "EkYox7XpwVDV7XbXfgBUMoLMuTXFPy3V",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2027-01-14",
+      "time": "18:00"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-31",
+   "reply": {
+    "id": "mK637QRmRk4aaFrCOXKiZBBb4xVcmRcA",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2027-02-03",
+      "time": "14:00"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-32",
+   "reply": {
+    "id": "jIAEHhBEgaEqQqiXJGZHE2VuMO2DpGIt",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Site walk",
+      "date": "2027-03-22",
+      "time": "10:00"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-33",
+   "reply": {
+    "id": "CRXEqZgvwzAj7xi04JVUTiUR9RC21Eew",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Roadmap sync",
+      "date": "2027-01-29",
+      "time": "10:00"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-34",
+   "reply": {
+    "id": "JsipaZkn0Ot3PgD80Ek8qvxaiwEkQc2c",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2027-01-14",
+      "time": "18:00"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-one_missing-35",
+   "reply": {
+    "id": "oCWsW31RFTrA1w9LyBuTKJvrzJ4J4FIF",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2027-02-03",
+      "time": "14:00"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-all_missing-36",
+   "reply": "Could you please provide the details for the event, such as the title, date, and time?",
+   "calls": 0
+  },
+  {
+   "id": "create_event-all_missing-37",
+   "reply": "Could you please provide the details of the event, such as the title, date, and time?",
+   "calls": 0
+  },
+  {
+   "id": "create_event-fragment-38",
+   "reply": "Sure! How can I assist you with your calendar? For example:\n\n- Create an event\n- View existing events\n- Modify or delete an event\n\nLet me know what you'd like to do!",
+   "calls": 0
+  },
+  {
+   "id": "create_event-fragment-39",
+   "reply": "I'd be happy to help with your calendar needs! What specific assistance do you require regarding your calendar? For example:\n\n- Creating an event\n- Viewing existing events\n- Updating or deleting an event\n- Scheduling a meeting or appointment\n\nLet me know what you'd like to do!",
+   "calls": 0
+  },
+  {
+   "id": "create_event-fragment-40",
+   "reply": "Could you please provide more details about the calendar event you'd like me to create? For example, the event title, date, and time?",
+   "calls": 0
+  },
+  {
+   "id": "create_event-fragment-41",
+   "reply": "Could you please provide more details about the calendar event you'd like to create? For example, the event title, date, and time?",
+   "calls": 0
+  },
+  {
+   "id": "create_event-reworded-42",
+   "reply": {
+    "id": "s09M63JprVJZU62Xc5VUwZ8BPsF7Ap0v",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2023-04-18",
+      "time": "15:00"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-reworded-43",
+   "reply": {
+    "id": "ohOsYBtMpxcN0o5BGSF3to4m6aKA9T5U",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2023-04-28",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-reworded-44",
+   "reply": {
+    "id": "NrH9lfV9FHLGFcJM3WooNWGw2g3L63kL",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Site walk",
+      "date": "2023-04-19",
+      "time": "11:45"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-reworded-45",
+   "reply": {
+    "id": "pY0UxTDoFgal9Dc0gpqFHkdLxO0rcMAa",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2027-01-14",
+      "time": "17:00"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-reworded-46",
+   "reply": {
+    "id": "p3wycNYmDxsR6NGgg1uTauvVe0COw4Ub",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2027-02-03",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "create_event-reworded-47",
+   "reply": {
+    "id": "Wwi5O9RgUcGvCx7D8PUHlRzdB8eDIWHJ",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Site walk",
+      "date": "2027-03-22",
+      "time": "12:00"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "move_file-all_given-48",
+   "reply": {
+    "id": "9G1KUlcTbmR8qsyO203QOBZsFhDtn7Y3",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "report_q3.pdf",
+      "folder": "Archive"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "move_file-all_given-49",
+   "reply": {
+    "id": "GiA45QxDenKxP23UDFXoToFex2MQwcYu",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "notes-final.docx",
+      "folder": "Clients"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "move_file-all_given-50",
+   "reply": {
+    "id": "pxrUIP7mOzL75QUCIpQ0mGiXECncAfYf",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "IMG_2041.png",
+      "folder": "Taxes2026"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "move_file-all_given-51",
+   "reply": {
+    "id": "hZEjnuA3ufdum7iZjUqVURMzasEGVrRy",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "ledger.xlsx",
+      "folder": "Shared"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "move_file-all_given-52",
+   "reply": {
+    "id": "fyA00vtLjUDfitIXRGVwEy4XFa6QSeiU",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "report_q3.pdf",
+      "folder": "Archive"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "move_file-all_given-53",
+   "reply": {
+    "id": "CFxxTlC0v7jfdCXDswOR9mGJHjfL6xF3",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "notes-final.docx",
+      "folder": "Clients"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "move_file-one_missing-54",
+   "reply": "Could you please specify the name of the file you'd like to move into the Archive folder?",
+   "calls": 0
+  },
+  {
+   "id": "move_file-one_missing-55",
+   "reply": "Could you please specify the name of the file you'd like to move?",
+   "calls": 0
+  },
+  {
+   "id": "move_file-one_missing-56",
+   "reply": {
+    "id": "0NCSQgUW9H66rBXM3VIdslemFt795cqu",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "Q4_Income_Report.pdf",
+      "folder": "Taxes2026"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "move_file-one_missing-57",
+   "reply": "Could you please specify the name of the file you'd like to move?",
+   "calls": 0
+  },
+  {
+   "id": "move_file-one_missing-58",
+   "reply": "Could you please specify the name of the file you'd like me to move into the Archive folder?",
+   "calls": 0
+  },
+  {
+   "id": "move_file-one_missing-59",
+   "reply": "Could you please specify the name of the file you'd like to move into the Clients folder?",
+   "calls": 0
+  },
+  {
+   "id": "move_file-one_missing-60",
+   "reply": "Could you please specify the destination folder where you would like the file \"report_q3.pdf\" to be moved?",
+   "calls": 0
+  },
+  {
+   "id": "move_file-one_missing-61",
+   "reply": "Could you please specify the destination folder where you would like the file \"notes-final.docx\" to be moved?",
+   "calls": 0
+  },
+  {
+   "id": "move_file-one_missing-62",
+   "reply": "Could you please specify the destination folder where you would like to move the file named IMG_2041.png?",
+   "calls": 0
+  },
+  {
+   "id": "move_file-one_missing-63",
+   "reply": "Could you please specify the destination folder where you would like the file \"ledger.xlsx\" to be moved?",
+   "calls": 0
+  },
+  {
+   "id": "move_file-one_missing-64",
+   "reply": "Could you please specify the destination folder where you would like the file \"report_q3.pdf\" to be moved?",
+   "calls": 0
+  },
+  {
+   "id": "move_file-one_missing-65",
+   "reply": "Could you please specify the destination folder where you would like the file \"notes-final.docx\" to be moved?",
+   "calls": 0
+  },
+  {
+   "id": "move_file-all_missing-66",
+   "reply": "Could you please provide the name of the file and the destination folder you'd like me to move it to?",
+   "calls": 0
+  },
+  {
+   "id": "move_file-all_missing-67",
+   "reply": "Could you please provide the name of the file and the destination folder you'd like me to move it to?",
+   "calls": 0
+  },
+  {
+   "id": "move_file-fragment-68",
+   "reply": "Sure! Could you please provide more details about the file you'd like to move and the destination folder? For example:\n\n- What is the name of the file?\n- What is the destination folder name?",
+   "calls": 0
+  },
+  {
+   "id": "move_file-fragment-69",
+   "reply": "Could you please clarify what you mean by \"the move thing\"? For example, are you referring to moving a file, relocating something physically, or something else? Let me know so I can assist you better!",
+   "calls": 0
+  },
+  {
+   "id": "move_file-fragment-70",
+   "reply": "Could you please clarify what you'd like me to move? For example, a file or a folder? And where would you like it moved to?",
+   "calls": 0
+  },
+  {
+   "id": "move_file-fragment-71",
+   "reply": "Could you please specify which file you'd like to move and to which folder?",
+   "calls": 0
+  },
+  {
+   "id": "transfer_money-all_given-72",
+   "reply": {
+    "id": "KfMnotPsCcTTs1aSM2Q0LA2s1H2iAif5",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Meera Pillai",
+      "amount": 4500
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-all_given-73",
+   "reply": {
+    "id": "xOnhXqGwx0cz3Xgwj9y8OtdpAvNt6zey",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Kiran Joshi",
+      "amount": 12000
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-all_given-74",
+   "reply": {
+    "id": "hcWCQup4tllbYvFEvaaJ5bBU6es9BDxq",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Oakline Traders",
+      "amount": 750
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-all_given-75",
+   "reply": {
+    "id": "jEYkKX55a8tmXIzR5M6K9PiAfl2q7hsK",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Devika Rao",
+      "amount": 38250
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-all_given-76",
+   "reply": {
+    "id": "YaTjG0Xqcqyt3rlv5yzRbvFZR119iFdp",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Meera Pillai",
+      "amount": 4500
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-all_given-77",
+   "reply": {
+    "id": "E5Eu8udvmsSPYMqltw8wR5hPdtVy0UQk",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Kiran Joshi",
+      "amount": 12000
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-one_missing-78",
+   "reply": {
+    "id": "pNMhOaqT6MbvLxtaaPrxAbVTWIIMGDUU",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Savings Account",
+      "amount": 4500
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-one_missing-79",
+   "reply": {
+    "id": "2ufQQc6jOJm5f1zuj3V9PnDBj0MZ0QSa",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Savings Account",
+      "amount": 12000
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-one_missing-80",
+   "reply": {
+    "id": "iHK3wmHaxX8VofOnmkAtdVNMzXMV1uHY",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Savings Account",
+      "amount": 750
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-one_missing-81",
+   "reply": {
+    "id": "X0kOMIjWbZISnTS8JO7apkUpU2qM2u5v",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Savings Account",
+      "amount": 38250
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-one_missing-82",
+   "reply": {
+    "id": "Dt3tKRo17DgjYaga1V5rzM4O2YYRtDmo",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Savings Account",
+      "amount": 4500
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-one_missing-83",
+   "reply": {
+    "id": "l5W4WEcuKjZRBBHW7Oc7BPn90KgFrLbY",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Savings Account",
+      "amount": 12000
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-one_missing-84",
+   "reply": {
+    "id": "o3y8rnIGHRnglXUH7JW8R0z7GWsDixzg",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Meera Pillai",
+      "amount": 500
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-one_missing-85",
+   "reply": {
+    "id": "5VJbn3unc2nFmbhoAVjgFyPQ3CueeHM8",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Kiran Joshi",
+      "amount": 500
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-one_missing-86",
+   "reply": {
+    "id": "QWkH54Yqa3uU8mGA32AhPftba1ZrSxYW",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Oakline Traders",
+      "amount": 500
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-one_missing-87",
+   "reply": {
+    "id": "dxdO7Oh4MsGHObzCJhJHBoonf9nTIFIT",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Devika Rao",
+      "amount": 500
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-one_missing-88",
+   "reply": {
+    "id": "Swamxco3ve5PafxUWkTeYC5y8yaLrbCw",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Meera Pillai",
+      "amount": 500
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-one_missing-89",
+   "reply": {
+    "id": "LmdGd41Oxkkb7siutyxJu7BieG3q31Qx",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Kiran Joshi",
+      "amount": 500
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-all_missing-90",
+   "reply": "Could you please provide the name of the payee and the amount you'd like to transfer in rupees?",
+   "calls": 0
+  },
+  {
+   "id": "transfer_money-all_missing-91",
+   "reply": "Could you please provide the name of the payee and the amount you'd like to transfer in rupees?",
+   "calls": 0
+  },
+  {
+   "id": "transfer_money-fragment-92",
+   "reply": "Sure! Could you please provide the name of the payee and the amount you'd like to transfer in rupees?",
+   "calls": 0
+  },
+  {
+   "id": "transfer_money-fragment-93",
+   "reply": "Sure, I can help with that. Could you please provide the name of the payee and the amount you'd like to transfer in rupees?",
+   "calls": 0
+  },
+  {
+   "id": "transfer_money-fragment-94",
+   "reply": "Could you please provide more details about the transfer? For example, the name of the payee and the amount you'd like to transfer?",
+   "calls": 0
+  },
+  {
+   "id": "transfer_money-fragment-95",
+   "reply": "Could you please specify the payee and the amount you'd like to transfer?",
+   "calls": 0
+  },
+  {
+   "id": "transfer_money-reworded-96",
+   "reply": {
+    "id": "WEMfGTqi5ejerdsMY4h9qkM3lgxVgL1l",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Meera Pillai",
+      "amount": 500
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-reworded-97",
+   "reply": {
+    "id": "htQ9VR3YDA2XIADInGn29EPgBmh9EQoZ",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Kiran Joshi",
+      "amount": 2000
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "transfer_money-reworded-98",
+   "reply": {
+    "id": "tl9K74IaFagFUM8e2J4ucrLAqlHBYeXm",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Oakline Traders",
+      "amount": 12500
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-all_given-99",
+   "reply": {
+    "id": "0a7fo85L67nfFW3pB1xtetnZ12luJ0K0",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2027-01-09",
+      "people": 4
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-all_given-100",
+   "reply": {
+    "id": "nU7hU706YbX8Z4U16rwXgU99ntBKooRY",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2027-02-14",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-all_given-101",
+   "reply": {
+    "id": "522LiBefNBUGZM8r42fbzfvR5BzZHiGl",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Casa Lumen",
+      "date": "2027-03-05",
+      "people": 7
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-all_given-102",
+   "reply": {
+    "id": "tBZj1Xxeld48E9c7GJ5tCBE0PANnXTF8",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Tamarind House",
+      "date": "2027-01-23",
+      "people": 12
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-all_given-103",
+   "reply": {
+    "id": "w8NZNKdsWVwshR2mElg3RiFM4HV6lIEB",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2027-01-09",
+      "people": 4
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-all_given-104",
+   "reply": {
+    "id": "dAPwfipDzUJvvlAApvnFM9p91BSzwHeO",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2027-02-14",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-105",
+   "reply": {
+    "id": "hA3k2Ra3aqGE5sbBojU55RF9IyipBMxu",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "The Gourmet Bistro",
+      "date": "2027-01-09",
+      "people": 4
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-106",
+   "reply": {
+    "id": "2TtG1Ej50Ido7akLtbR7Fq5VhFP6ELOY",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "The Gourmet Corner",
+      "date": "2027-02-14",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-107",
+   "reply": {
+    "id": "ep6RJFpxJuJgkvJ2cFMEGeXZCOSU8LIu",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "The Gourmet Bistro",
+      "date": "2027-03-05",
+      "people": 7
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-108",
+   "reply": {
+    "id": "i5UhmCQUrkzH5QqE7XJdZ3gocVviUUiM",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Le Petit Bistro",
+      "date": "2027-01-23",
+      "people": 12
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-109",
+   "reply": {
+    "id": "gdsrbsKz7DTelStZbu6GjZOvxMGjs576",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "The Gourmet Corner",
+      "date": "2027-01-09",
+      "people": 4
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-110",
+   "reply": {
+    "id": "SGFlp0UPQPg0dH9zOcmnKFx0NOJ4wzwF",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "The Gourmet Corner",
+      "date": "2027-02-14",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-111",
+   "reply": {
+    "id": "Crq8JrvQUB24XmkoUlpPRDyqbavHlR3u",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2023-09-15",
+      "people": 4
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-112",
+   "reply": {
+    "id": "8TZg9R8ryKhHTzZLxMPf97YK9Apr9rFn",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2023-04-15",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-113",
+   "reply": {
+    "id": "B9NzKS9AZLDUsNEdFLytSCYr4j3oFNaB",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Casa Lumen",
+      "date": "2023-09-15",
+      "people": 7
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-114",
+   "reply": {
+    "id": "ZhCJTIDRMmBetln0aMLcuVfSR4Gt0B2B",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Tamarind House",
+      "date": "2023-04-15",
+      "people": 12
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-115",
+   "reply": {
+    "id": "LvvYA2arZmgd7vLJGkCWWZze2WQqj1UX",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2023-04-15",
+      "people": 4
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-116",
+   "reply": {
+    "id": "PWW5YEEiE83VDMn8dzsEPwuWBfPBgDLR",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2023-09-15",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-117",
+   "reply": {
+    "id": "HJO6zR90BxuQa0FYViWddmcpu789Ohi3",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2027-01-09",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-118",
+   "reply": {
+    "id": "blgzZHYoMmALtrnBcFLcH5miRkcSkjDF",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2027-02-14",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-119",
+   "reply": {
+    "id": "MqYdwg0Zlkv85FayohfBej1Xpr1fIjtA",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Casa Lumen",
+      "date": "2027-03-05",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-120",
+   "reply": {
+    "id": "nOCvtpXDMfFyWSzmvvLmC1R93QypW7Xf",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Tamarind House",
+      "date": "2027-01-23",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-121",
+   "reply": {
+    "id": "9SUWpZ5ZAKRdrCF0lfAK2GinokSXz8xZ",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2027-01-09",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-one_missing-122",
+   "reply": {
+    "id": "a7aWbF0YWNlGKiibMwmBuYsBkW9R2oli",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2027-02-14",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-all_missing-123",
+   "reply": "Could you please provide the restaurant name, date, and the number of people for the table booking?",
+   "calls": 0
+  },
+  {
+   "id": "book_table-all_missing-124",
+   "reply": "Could you please provide the restaurant name, the date, and the number of people for the table reservation?",
+   "calls": 0
+  },
+  {
+   "id": "book_table-fragment-125",
+   "reply": "Sure! Could you please provide the following details so I can book a table for you?\n\n1. The name of the restaurant.\n2. The date you'd like to book the table (in YYYY-MM-DD format).\n3. The number of people attending.\n\nLet me know, and I'll take care of it! 😊",
+   "calls": 0
+  },
+  {
+   "id": "book_table-fragment-126",
+   "reply": "Sure, I can help with that. Could you please provide the name of the restaurant, the date you'd like to book the table, and the number of people?",
+   "calls": 0
+  },
+  {
+   "id": "book_table-fragment-127",
+   "reply": "Could you please clarify what you mean by \"table pls asap\"? Are you looking to book a table at a restaurant, or is there something else you'd like assistance with? Let me know so I can help you better!",
+   "calls": 0
+  },
+  {
+   "id": "book_table-fragment-128",
+   "reply": "Could you please clarify which restaurant you'd like to book a table at, the date, and the number of people?",
+   "calls": 0
+  },
+  {
+   "id": "book_table-reworded-129",
+   "reply": {
+    "id": "Ci1mDNuHfusbRoXCCd20T1xlWZHjmoAR",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2023-06-17",
+      "people": 4
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-reworded-130",
+   "reply": {
+    "id": "WxUIc67XwJAuXV8RuOSxuGpAEuA8E20X",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2023-04-18",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-reworded-131",
+   "reply": {
+    "id": "OKb75J2BvzVHjKiZxUpa5Enpb1Xztflg",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2027-01-09",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "book_table-reworded-132",
+   "reply": {
+    "id": "GaJkgc8fxWsCf0TNWPqhm06lAAXr7tMR",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2027-02-14",
+      "people": 6
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "send_text-all_given-133",
+   "reply": {
+    "id": "N3ddzSIE1kgVC4mhegz6tPvqxRbiqSH7",
+    "function": {
+     "index": 0,
+     "name": "send_text",
+     "arguments": {
+      "phone": "+44 7700 900456",
+      "text": "I am running late."
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "send_text-all_given-134",
+   "reply": {
+    "id": "yOpUokq0QxCMkbhNzZ5I1NyTLWUmzb8M",
+    "function": {
+     "index": 0,
+     "name": "send_text",
+     "arguments": {
+      "phone": "+44 7700 900123",
+      "text": "I am running late."
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "send_text-all_given-135",
+   "reply": {
+    "id": "WInWD8oJZ4RFBmhYmNnUbjmKsuBJAtyQ",
+    "function": {
+     "index": 0,
+     "name": "send_text",
+     "arguments": {
+      "phone": "+1 202 555 0147",
+      "text": "I am running late."
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "send_text-all_given-136",
+   "reply": {
+    "id": "LvYnFMKeqyAVed1iZKsjwqkJNzshVp7M",
+    "function": {
+     "index": 0,
+     "name": "send_text",
+     "arguments": {
+      "phone": "+1 415 555 0132",
+      "text": "I am running late."
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "send_text-all_given-137",
+   "reply": {
+    "id": "U5ymRVUsCKD3tqD1nOQ4nkIVN2SsdV1t",
+    "function": {
+     "index": 0,
+     "name": "send_text",
+     "arguments": {
+      "phone": "+44 7700 900456",
+      "text": "I am running late."
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "send_text-all_given-138",
+   "reply": {
+    "id": "0TiBSjSLixvFe2QPoUcaR0kcdT3HGFn3",
+    "function": {
+     "index": 0,
+     "name": "send_text",
+     "arguments": {
+      "phone": "+44 7700 900123",
+      "text": "I am running late."
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "send_text-one_missing-139",
+   "reply": "Could you please provide your phone number and the message you'd like to send?",
+   "calls": 0
+  },
+  {
+   "id": "send_text-one_missing-140",
+   "reply": "Could you please provide the phone number and the message you'd like to send?",
+   "calls": 0
+  },
+  {
+   "id": "send_text-fragment-141",
+   "reply": "Sure! How can I assist you with a text message? Could you please provide the phone number and the message you'd like to send?",
+   "calls": 0
+  },
+  {
+   "id": "send_text-fragment-142",
+   "reply": "Sure! What would you like to do with the text messaging feature? For example, do you want to send a message to someone? If so, please provide the phone number and the message content.",
+   "calls": 0
+  },
+  {
+   "id": "send_text-fragment-143",
+   "reply": "I'm ready to assist you with your request. Could you please clarify what you'd like me to do? For example, do you need a text message sent, an email, or something else?",
+   "calls": 0
+  },
+  {
+   "id": "send_text-fragment-144",
+   "reply": "Could you please clarify what you mean by \"do the text\"? Are you looking to send a text message, or do you have a specific request in mind? Let me know so I can assist you better!",
+   "calls": 0
+  },
+  {
+   "id": "get_weather-all_given-145",
+   "reply": {
+    "id": "Ru253JVACteauUFFx3XFW593c0YTRdjG",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Coimbatore",
+      "date": "2027-01-11"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-all_given-146",
+   "reply": {
+    "id": "E2SKq1weTtktdNUWOKhx6nviWNruZ64k",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Leeds",
+      "date": "2027-02-20"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-all_given-147",
+   "reply": {
+    "id": "X4WsGMD8TMnflILZWaI3nc3x9JMyG65P",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Tashkent",
+      "date": "2027-03-01"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-all_given-148",
+   "reply": {
+    "id": "uxzKH52q3z8iGKUoiP5LbpzZJUCjHX2Q",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Valparaiso",
+      "date": "2027-01-30"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-all_given-149",
+   "reply": {
+    "id": "k34iMhC23qTm2tx3xlXoCmAXheo60wGb",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Coimbatore",
+      "date": "2027-01-11"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-all_given-150",
+   "reply": {
+    "id": "A2ju0ilmVHPd6AR6bIjzpmG1f0v52B5m",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Leeds",
+      "date": "2027-02-20"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-one_missing-151",
+   "reply": {
+    "id": "5BkJzZvYVWMmTYAXtaTfUJo1fJ1ZlFeh",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Mumbai",
+      "date": "2027-01-11"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-one_missing-152",
+   "reply": {
+    "id": "bknPHe7nSRPoH4CMIjKbPyWyIve3Lcqw",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Mumbai",
+      "date": "2027-02-20"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-one_missing-153",
+   "reply": {
+    "id": "5pjPqnTpJ3Ew8wjzAy8VDQQ6tZsWmzHW",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Mumbai",
+      "date": "2027-03-01"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-one_missing-154",
+   "reply": {
+    "id": "x00RIwczelA9Dm2jOMECmTveDw8zbo3B",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Mumbai",
+      "date": "2027-01-30"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-one_missing-155",
+   "reply": {
+    "id": "7UEsBV2AtWkHkPeXHCqhWyyJ0jK3IkDM",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Mumbai",
+      "date": "2027-01-11"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-one_missing-156",
+   "reply": {
+    "id": "8xaQq36FZmkszRjomMAHnlJSNbl2KHOy",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Mumbai",
+      "date": "2027-02-20"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-one_missing-157",
+   "reply": {
+    "id": "oLMjOg6uvcddTZJkLeRKh6zQWRsRW7gQ",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Coimbatore",
+      "date": "2023-04-05"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-one_missing-158",
+   "reply": "Could you please specify the date for which you would like to know the weather forecast for Leeds?",
+   "calls": 0
+  },
+  {
+   "id": "get_weather-one_missing-159",
+   "reply": {
+    "id": "4SEGBWW16IeqKedshopLyWsXRYXD8yTM",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Tashkent",
+      "date": "2023-04-05"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-one_missing-160",
+   "reply": "Could you please specify the date for which you would like to know the weather forecast for Valparaiso?",
+   "calls": 0
+  },
+  {
+   "id": "get_weather-one_missing-161",
+   "reply": "Could you please specify the date for which you would like to know the weather forecast for Coimbatore?",
+   "calls": 0
+  },
+  {
+   "id": "get_weather-one_missing-162",
+   "reply": {
+    "id": "mdfsszmRg4kkDlZUxmsZ2LV3uOCnEXba",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Leeds",
+      "date": "2023-04-05"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-all_missing-163",
+   "reply": "Could you please specify the city and the date for which you would like to know the weather forecast?",
+   "calls": 0
+  },
+  {
+   "id": "get_weather-all_missing-164",
+   "reply": "Could you please specify the city and the date for which you would like to know the weather forecast?",
+   "calls": 0
+  },
+  {
+   "id": "get_weather-fragment-165",
+   "reply": "Could you please specify the city and the date for which you would like to know the weather forecast?",
+   "calls": 0
+  },
+  {
+   "id": "get_weather-fragment-166",
+   "reply": "Sure, I can help with that. Could you please tell me the city and the date for which you want to know the weather forecast?",
+   "calls": 0
+  },
+  {
+   "id": "get_weather-fragment-167",
+   "reply": "Could you please specify the city and the date for which you would like to know the weather forecast?",
+   "calls": 0
+  },
+  {
+   "id": "get_weather-fragment-168",
+   "reply": "Could you please specify the city and the date for which you would like to know the weather forecast?",
+   "calls": 0
+  },
+  {
+   "id": "get_weather-reworded-169",
+   "reply": {
+    "id": "7W3y5zk92gb51j138HqDVgc9f2FSXDbD",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Coimbatore",
+      "date": "2023-04-10"
+     }
+    }
+   },
+   "calls": 1
+  },
+  {
+   "id": "get_weather-reworded-170",
+   "reply": {
+    "id": "h0yaNRIdnemtpSsoW6MlVI628nEWDp2J",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Leeds",
+      "date": "2023-04-14"
+     }
+    }
+   },
+   "calls": 2
+  }
+ ]
+}

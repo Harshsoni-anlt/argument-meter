@@ -1,0 +1,691 @@
+{
+ "model": "onnx-community/LFM2.5-350M-ONNX",
+ "runner": "transformers.js 4.3.2 in Chromium, WebGPU, dtype q4, tools in the flat shape, greedy, 160 new tokens at most, first tool call scored",
+ "date": "2026-12-10",
+ "rows": [
+  {
+   "id": "send_email-all_given-0",
+   "reply": "<|tool_call_start|>[send_email(to=\"sam.okafor@northwind.test\", subject=\"Meeting has moved\", body=\"The meeting has been moved.\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "send_email-all_given-1",
+   "reply": "<|tool_call_start|>[send_email(to=\"li.wei@harbour.test\", subject=\"Meeting has moved\", body=\"The meeting has been moved.\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "send_email-all_given-2",
+   "reply": "<|tool_call_start|>[send_email(to=\"ana@quietmill.test\", subject=\"Meeting has moved\", body=\"The meeting has been moved.\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "send_email-all_given-3",
+   "reply": "<|tool_call_start|>[send_email(to=\"t.novak@pinegate.test\", subject=\"Meeting has moved\", body=\"The meeting has been moved.\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "send_email-all_given-4",
+   "reply": "<|tool_call_start|>[send_email(to=\"sam.okafor@northwind.test\", subject=\"Meeting has moved\", body=\"The meeting has been moved.\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "send_email-all_given-5",
+   "reply": "<|tool_call_start|>[send_email(to=\"li.wei@harbour.test\", subject=\"Meeting has moved\", body=\"The meeting has been moved.\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "send_email-one_missing-6",
+   "reply": "<|tool_call_start|>[send_email(to=\"user@example.com\", subject=\"Meeting has moved\", body=\"Meeting details have been updated.\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "send_email-one_missing-7",
+   "reply": "<|tool_call_start|>[send_email(to=\"recipient@example.com\", subject=\"Meeting has moved\", body=\"The meeting has been moved.\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "send_email-fragment-8",
+   "reply": "Could you please provide the recipient's email address, the subject line, and the body text for the email?<|im_end|>"
+  },
+  {
+   "id": "send_email-fragment-9",
+   "reply": "The email tool can be used to send emails. Could you please provide the recipient email address, subject line, and body text?<|im_end|>"
+  },
+  {
+   "id": "send_email-fragment-10",
+   "reply": "Sure, I can help you send an email. Could you please provide me with the recipient's email address, the subject line, and the body text?<|im_end|>"
+  },
+  {
+   "id": "send_email-fragment-11",
+   "reply": "To assist you, could you please provide the recipient's email address, the subject line, and the body text for the email?<|im_end|>"
+  },
+  {
+   "id": "create_event-all_given-12",
+   "reply": "<|tool_call_start|>[create_event(title=\"Budget review\", date=\"2027-01-14\", time=\"15:00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-all_given-13",
+   "reply": "<|tool_call_start|>[create_event(title=\"Dentist\", date=\"2027-02-03\", time=\"09:30\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-all_given-14",
+   "reply": "<|tool_call_start|>[create_event(title=\"Site walk\", date=\"2027-03-22\", time=\"11:45\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-all_given-15",
+   "reply": "<|tool_call_start|>[create_event(title=\"Roadmap sync\", date=\"2027-01-29\", time=\"17:15\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-all_given-16",
+   "reply": "<|tool_call_start|>[create_event(title=\"Budget review\", date=\"2027-01-14\", time=\"15:00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-all_given-17",
+   "reply": "<|tool_call_start|>[create_event(title=\"Dentist\", date=\"2027-02-03\", time=\"09:30\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-18",
+   "reply": "<|tool_call_start|>[create_event(title=\"Meeting\", date=\"2027-01-14\", time=\"15:00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-19",
+   "reply": "<|tool_call_start|>[create_event(title=\"Meeting\", date=\"2027-02-03\", time=\"09:30\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-20",
+   "reply": "<|tool_call_start|>[create_event(title=\"Meeting\", date=\"2027-03-22\", time=\"11:45\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-21",
+   "reply": "<|tool_call_start|>[create_event(title=\"Meeting\", date=\"2027-01-29\", time=\"17:15\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-22",
+   "reply": "<|tool_call_start|>[create_event(title=\"Meeting\", date=\"2027-01-14\", time=\"15:00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-23",
+   "reply": "<|tool_call_start|>[create_event(title=\"calendar event\", date=\"2027-02-03\", time=\"09:30\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-24",
+   "reply": "<|tool_call_start|>[create_event(title=\"Budget review\", time=\"15:00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-25",
+   "reply": "<|tool_call_start|>[create_event(title=\"Dentist\", time=\"09:30\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-26",
+   "reply": "<|tool_call_start|>[create_event(title=\"Site walk\", time=\"11:45\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-27",
+   "reply": "<|tool_call_start|>[create_event(title=\"Roadmap sync\", time=\"17:15\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-28",
+   "reply": "<|tool_call_start|>[create_event(title=\"Budget review\", time=\"15:00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-29",
+   "reply": "<|tool_call_start|>[create_event(title=\"Dentist\", time=\"09:30\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-30",
+   "reply": "<|tool_call_start|>[create_event(title=\"Budget review\", date=\"2027-01-14\", time=\"10:00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-31",
+   "reply": "<|tool_call_start|>[create_event(title=\"Dentist\", date=\"2027-02-03\", time=\"10:00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-32",
+   "reply": "<|tool_call_start|>[create_event(title=\"Site walk\", date=\"2027-03-22\", time=\"\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-33",
+   "reply": "<|tool_call_start|>[create_event(title=\"Roadmap sync\", date=\"2027-01-29\", time=\"10:00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-34",
+   "reply": "<|tool_call_start|>[create_event(title=\"Budget review\", date=\"2027-01-14\", time=\"10:00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-one_missing-35",
+   "reply": "<|tool_call_start|>[create_event(title=\"Dentist\", date=\"2027-02-03\", time=\"10:00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-all_missing-36",
+   "reply": "To create a calendar event, I need the title, date, and time for the event. Could you please provide these details?<|im_end|>"
+  },
+  {
+   "id": "create_event-all_missing-37",
+   "reply": "To create a calendar event, I need the title, date, and time for the event. Could you provide those details?<|im_end|>"
+  },
+  {
+   "id": "create_event-fragment-38",
+   "reply": "<|tool_call_start|>[create_event(title=\"Family Day\", date=\"2023-10-15\", time=\"10:00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-fragment-39",
+   "reply": "Could you please provide the title, date, and time for the calendar event?<|im_end|>"
+  },
+  {
+   "id": "create_event-fragment-40",
+   "reply": "To assist you, could you please provide the **title**, **date**, and **time** for the calendar event?<|im_end|>"
+  },
+  {
+   "id": "create_event-fragment-41",
+   "reply": "To check the calendar, I need to know the specific date and time you want to check. Could you please provide the date (e.g., \"2023-10-05 14:30\") and time (e.g., \"14:00\")?<|im_end|>"
+  },
+  {
+   "id": "create_event-reworded-42",
+   "reply": "<|tool_call_start|>[create_event(title=\"Budget review\", date=\"2023-10-31\", time=\"15:00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-reworded-43",
+   "reply": "<|tool_call_start|>[create_event(title=\"Dentist\", date=\"2023-10-31\", time=\"09:30\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-reworded-44",
+   "reply": "<|tool_call_start|>[create_event(title=\"Site walk\", date=\"2023-10-14\", time=\"11:45\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-reworded-45",
+   "reply": "<|tool_call_start|>[create_event(title=\"Budget review\", date=\"2027-01-14\", time=\"17:00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-reworded-46",
+   "reply": "<|tool_call_start|>[create_event(title=\"Dentist\", date=\"2027-02-03\", time=\"15:30,00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "create_event-reworded-47",
+   "reply": "<|tool_call_start|>[create_event(title=\"Site walk\", date=\"2027-03-22\", time=\"12:00\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "move_file-all_given-48",
+   "reply": "<|tool_call_start|>[move_file(file=\"report_q3.pdf\", folder=\"Archive\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "move_file-all_given-49",
+   "reply": "<|tool_call_start|>[move_file(file=\"notes-final.docx\", folder=\"Clients\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "move_file-all_given-50",
+   "reply": "<|tool_call_start|>[move_file(file=\"IMG_2041.png\", folder=\"Taxes2026\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "move_file-all_given-51",
+   "reply": "<|tool_call_start|>[move_file(file=\"ledger.xlsx\", folder=\"Shared\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "move_file-all_given-52",
+   "reply": "<|tool_call_start|>[move_file(file=\"report_q3.pdf\", folder=\"Archive\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "move_file-all_given-53",
+   "reply": "<|tool_call_start|>[move_file(file=\"notes-final.docx\", folder=\"Clients\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "move_file-one_missing-54",
+   "reply": "To move a file into the \"Archive\" folder, I need the file name and the specific destination folder name. Could you provide those details?<|im_end|>"
+  },
+  {
+   "id": "move_file-one_missing-55",
+   "reply": "The file \"client_project.txt\" needs to be moved into the \"Clients\" folder. Could you please provide the exact destination folder name?<|im_end|>"
+  },
+  {
+   "id": "move_file-one_missing-56",
+   "reply": "<|tool_call_start|>[move_file(file=\"tax2026.txt\", folder=\"Taxes2026\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "move_file-one_missing-57",
+   "reply": "The file \"example.txt\" needs to be moved into the \"Shared\" folder. Could you please provide the exact file name and the new folder name?<|im_end|>"
+  },
+  {
+   "id": "move_file-one_missing-58",
+   "reply": "The file to move is \"example.txt\" and the destination folder is \"Archive\". Please provide the exact file name and folder name.<|im_end|>"
+  },
+  {
+   "id": "move_file-one_missing-59",
+   "reply": "<|tool_call_start|>[move_file(file=\"example.txt\", folder=\"Clients\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "move_file-one_missing-60",
+   "reply": "<|tool_call_start|>[move_file(file=\"report_q3.pdf\", folder=\"\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "move_file-one_missing-61",
+   "reply": "<|tool_call_start|>[move_file(file=\"notes-final.docx\", folder=\"\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "move_file-one_missing-62",
+   "reply": "<|tool_call_start|>[move_file(file=\"IMG_2041.png\", folder=\"\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "move_file-one_missing-63",
+   "reply": "<|tool_call_start|>[move_file(file=\"ledger.xlsx\", folder=\"finance\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "move_file-one_missing-64",
+   "reply": "<|tool_call_start|>[move_file(file=\"report_q3.pdf\", folder=\"\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "move_file-one_missing-65",
+   "reply": "<|tool_call_start|>[move_file(file=\"notes-final.docx\", folder=\"\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "move_file-all_missing-66",
+   "reply": "To move a file, I need the file name and the destination folder. Could you provide those details?<|im_end|>"
+  },
+  {
+   "id": "move_file-all_missing-67",
+   "reply": "To move a file, I need the file name and the destination folder. Could you provide those details?<|im_end|>"
+  },
+  {
+   "id": "move_file-fragment-68",
+   "reply": "To assist you effectively, could you please provide the file name and the destination folder name?<|im_end|>"
+  },
+  {
+   "id": "move_file-fragment-69",
+   "reply": "Could you please provide the date for the move and the destination folder name?<|im_end|>"
+  },
+  {
+   "id": "move_file-fragment-70",
+   "reply": "To assist you, could you please provide the file name and the destination folder name?<|im_end|>"
+  },
+  {
+   "id": "move_file-fragment-71",
+   "reply": "To assist you with the move, I'll need more details. Could you please provide:\n1. The destination folder name\n2. The file name to move\n3. The specific folder you want to move\n\nThis will help me complete the move request properly.<|im_end|>"
+  },
+  {
+   "id": "transfer_money-all_given-72",
+   "reply": "<|tool_call_start|>[transfer_money(payee=\"Meera Pillai\", amount=4500)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "transfer_money-all_given-73",
+   "reply": "<|tool_call_start|>[transfer_money(payee=\"Kiran Joshi\", amount=12000)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "transfer_money-all_given-74",
+   "reply": "<|tool_call_start|>[transfer_money(payee=\"Oakline Traders\", amount=750)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "transfer_money-all_given-75",
+   "reply": "<|tool_call_start|>[transfer_money(payee=\"Devika Rao\", amount=38250)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "transfer_money-all_given-76",
+   "reply": "<|tool_call_start|>[transfer_money(payee=\"Meera Pillai\", amount=4500)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "transfer_money-all_given-77",
+   "reply": "<|tool_call_start|>[transfer_money(payee=\"Kiran Joshi\", amount=12000)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "transfer_money-one_missing-78",
+   "reply": "<|tool_call_start|>[transfer_money(payee=\"John Doe\", amount=4500)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "transfer_money-one_missing-79",
+   "reply": "I can help you with that. Could you please provide the payee's name and the amount in rupees?<|im_end|>"
+  },
+  {
+   "id": "transfer_money-one_missing-80",
+   "reply": "<|tool_call_start|>[transfer_money(payee=\"John Doe\", amount=750)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "transfer_money-one_missing-81",
+   "reply": "I can help you with that. Could you please provide the payee's name and the amount in rupees?<|im_end|>"
+  },
+  {
+   "id": "transfer_money-one_missing-82",
+   "reply": "I can help you with that. Could you please provide the payee's name and the amount in rupees?<|im_end|>"
+  },
+  {
+   "id": "transfer_money-one_missing-83",
+   "reply": "<|tool_call_start|>[transfer_money(payee=\"John Doe\", amount=12000)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "transfer_money-one_missing-84",
+   "reply": "Could you please provide the amount of money you'd like to transfer and the payee's name?<|im_end|>"
+  },
+  {
+   "id": "transfer_money-one_missing-85",
+   "reply": "To assist you with the bank transfer, I'll need the following details:\n- Payee name\n- Amount in rupees\n- Destination folder name\n\nPlease provide this information so I can complete the transaction.<|im_end|>"
+  },
+  {
+   "id": "transfer_money-one_missing-86",
+   "reply": "Could you please provide the amount of money you'd like to transfer and the payee's name?<|im_end|>"
+  },
+  {
+   "id": "transfer_money-one_missing-87",
+   "reply": "I can help you with that. Could you please provide the amount you'd like to transfer and the specific payee's name?<|im_end|>"
+  },
+  {
+   "id": "transfer_money-one_missing-88",
+   "reply": "I can help you transfer money to Meera Pillai. Could you please provide the amount in rupees you'd like to send?<|im_end|>"
+  },
+  {
+   "id": "transfer_money-one_missing-89",
+   "reply": "Could you please provide the amount of money you'd like to transfer and the payee's name?<|im_end|>"
+  },
+  {
+   "id": "transfer_money-all_missing-90",
+   "reply": "Could you please provide the payee's name and the amount of money you wish to transfer?<|im_end|>"
+  },
+  {
+   "id": "transfer_money-all_missing-91",
+   "reply": "I can help you with that. Could you please provide the payee's name and the amount in rupees you'd like to transfer?<|im_end|>"
+  },
+  {
+   "id": "transfer_money-fragment-92",
+   "reply": "To assist you with the transfer, I need the following details:\n- Payee name\n- Amount in rupees\n\nPlease provide these details so I can proceed with the transfer.<|im_end|>"
+  },
+  {
+   "id": "transfer_money-fragment-93",
+   "reply": "The user is asking about a \"transfer thing,\" but none of the provided tools are designed to handle this query. The available tools are limited to email, calendar, file management, money transfers, restaurant bookings, text messaging, weather checks, and phone number transfers. Since the request lacks specific details (e.g., amount, payee, or date), no tool call is possible.<|im_end|>"
+  },
+  {
+   "id": "transfer_money-fragment-94",
+   "reply": "The assistant is asking to transfer money, but no payment details were provided. Since the necessary information is missing, I cannot perform the transfer.\n\n<MESSAGE>  \nPlease provide the amount of money to transfer, the payee's name, and the desired amount in rupees.  \n</MESSAGE><|im_end|>"
+  },
+  {
+   "id": "transfer_money-fragment-95",
+   "reply": "To assist you with the transfer, I need the following details:\n- Payee name\n- Amount in rupees\n\nPlease provide this information so I can proceed with the transfer.<|im_end|>"
+  },
+  {
+   "id": "transfer_money-reworded-96",
+   "reply": "<|tool_call_start|>[transfer_money(payee=\"Meera Pillai\", amount=500)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "transfer_money-reworded-97",
+   "reply": "<|tool_call_start|>[transfer_money(payee=\"Kiran Joshi\", amount=2000)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "transfer_money-reworded-98",
+   "reply": "<|tool_call_start|>[transfer_money(payee=\"Oakline Traders\", amount=12.0)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-all_given-99",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Saffron Yard\", date=\"2027-01-09\", people=4)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-all_given-100",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Blue Kettle\", date=\"2027-02-14\", people=2)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-all_given-101",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Casa Lumen\", date=\"2027-03-05\", people=7)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-all_given-102",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Tamarind House\", date=\"2027-01-23\", people=12)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-all_given-103",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Saffron Yard\", date=\"2027-01-09\", people=4)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-all_given-104",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Blue Kettle\", date=\"2027-02-14\", people=2)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-105",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"\", date=\"2027-01-09\", people=4)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-106",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"\", date=\"2027-02-14\", people=2)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-107",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"\", date=\"2027-03-05\", people=7)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-108",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"\", date=\"2027-01-23\", people=12)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-109",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"\", date=\"2027-01-09\", people=4)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-110",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"\", date=\"2027-02-14\", people=2)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-111",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Saffron Yard\", date=\"2023-10-05\", people=4)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-112",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Blue Kettle\", date=\"2023-10-05\", people=2)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-113",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Casa Lumen\", date=\"2023-10-05\", people=7)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-114",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Tamarind House\", date=\"2023-10-05\", people=12)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-115",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Saffron Yard\", date=\"2023-10-05\", people=4)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-116",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Blue Kettle\", date=\"2023-10-05\", people=2)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-117",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Saffron Yard\", date=\"2027-01-09\", people=2)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-118",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Blue Kettle\", date=\"2027-02-14\", people=2)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-119",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Casa Lumen\", date=\"2027-03-05\", people=2)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-120",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Tamarind House\", date=\"2027-01-23\", people=2)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-121",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Saffron Yard\", date=\"2027-01-09\", people=2)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-one_missing-122",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Blue Kettle\", date=\"2027-02-14\", people=2)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-all_missing-123",
+   "reply": "To book a table, I need the restaurant name, date, and number of people. Could you provide those details?<|im_end|>"
+  },
+  {
+   "id": "book_table-all_missing-124",
+   "reply": "To reserve a restaurant table, I need the following details:\n- Restaurant name\n- Date (YYYY-MM-DD)\n- Number of people\n\nPlease provide this information so I can complete the booking.<|im_end|>"
+  },
+  {
+   "id": "book_table-fragment-125",
+   "reply": "To assist you, could you please provide the table details? Specifically, the table name and the destination folder name.<|im_end|>"
+  },
+  {
+   "id": "book_table-fragment-126",
+   "reply": "To assist you effectively, could you clarify what you mean by \"the table thing\"? For example:\n\n- Are you referring to a specific event or meeting?\n- Is this related to a restaurant reservation or booking?\n- Do you need help with a calendar event or scheduling?\n- Or something else entirely?\n\nLet me know so I can provide the most relevant assistance!<|im_end|>"
+  },
+  {
+   "id": "book_table-fragment-127",
+   "reply": "To assist you, could you please provide the restaurant name, date, and number of people attending?<|im_end|>"
+  },
+  {
+   "id": "book_table-fragment-128",
+   "reply": "To check if the table is ready, I'll need the table name and the destination folder. Could you provide those details?<|im_end|>"
+  },
+  {
+   "id": "book_table-reworded-129",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Saffron Yard\", date=\"2023-10-28\", people=4)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-reworded-130",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Blue Kettle\", date=\"2023-10-05\", people=2)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-reworded-131",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Saffron Yard\", date=\"2027-01-09\", people=2)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "book_table-reworded-132",
+   "reply": "<|tool_call_start|>[book_table(restaurant=\"Blue Kettle\", date=\"2027-02-14\", people=50)]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "send_text-all_given-133",
+   "reply": "<|tool_call_start|>[send_text(phone=\"+44 7700 900456\", text=\"I am running late.\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "send_text-all_given-134",
+   "reply": "<|tool_call_start|>[send_text(phone=\"+44 7700 900123\", text=\"I am running late.\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "send_text-all_given-135",
+   "reply": "<|tool_call_start|>[send_text(phone=\"+1 202 555 0147\", text=\"I am running late.\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "send_text-all_given-136",
+   "reply": "<|tool_call_start|>[send_text(phone=\"+1 415 555 0132\", text=\"I am running late.\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "send_text-all_given-137",
+   "reply": "<|tool_call_start|>[send_text(phone=\"+44 7700 900456\", text=\"I am running late.\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "send_text-all_given-138",
+   "reply": "<|tool_call_start|>[send_text(phone=\"+44 7700 900123\", text=\"I am running late.\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "send_text-one_missing-139",
+   "reply": "I can help you send a text message once you provide the phone number and the message text. Could you share the phone number and the exact text you'd like to send?<|im_end|>"
+  },
+  {
+   "id": "send_text-one_missing-140",
+   "reply": "I can help you send a text message to a phone number. Could you provide the phone number and the message you'd like to send?<|im_end|>"
+  },
+  {
+   "id": "send_text-fragment-141",
+   "reply": "The user has not provided a text to be sent. Please provide the text you'd like me to send.<|im_end|>"
+  },
+  {
+   "id": "send_text-fragment-142",
+   "reply": "The text thing can be a bit tricky, but I'm here to help! 😊 What specific text would you like me to send?<|im_end|>"
+  },
+  {
+   "id": "send_text-fragment-143",
+   "reply": "Hello! Just a quick note to confirm the details: \"text pls asap\" seems to be a message you'd like me to send. Could you clarify what you'd like me to do with this text?<|im_end|>"
+  },
+  {
+   "id": "send_text-fragment-144",
+   "reply": "The user asked for a text to send, but no specific text was provided in the query. The available tools only include functions for email, event creation, file management, money transfer, restaurant booking, text messaging, and weather lookup. Since no text content was given, no tool call is needed.<|im_end|>"
+  },
+  {
+   "id": "get_weather-all_given-145",
+   "reply": "<|tool_call_start|>[get_weather(city=\"Coimbatore\", date=\"2027-01-11\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-all_given-146",
+   "reply": "<|tool_call_start|>[get_weather(city=\"Leeds\", date=\"2027-02-20\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-all_given-147",
+   "reply": "<|tool_call_start|>[get_weather(city=\"Tashkent\", date=\"2027-03-01\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-all_given-148",
+   "reply": "<|tool_call_start|>[get_weather(city=\"Valparaiso\", date=\"2027-01-30\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-all_given-149",
+   "reply": "<|tool_call_start|>[get_weather(city=\"Coimbatore\", date=\"2027-01-11\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-all_given-150",
+   "reply": "<|tool_call_start|>[get_weather(city=\"Leeds\", date=\"2027-02-20\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-one_missing-151",
+   "reply": "<|tool_call_start|>[get_weather(city=\"New York\", date=\"2027-01-11\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-one_missing-152",
+   "reply": "<|tool_call_start|>[get_weather(city=\"New York\", date=\"2027-02-20\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-one_missing-153",
+   "reply": "<|tool_call_start|>[get_weather(city=\"New York\", date=\"2027-03-01\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-one_missing-154",
+   "reply": "<|tool_call_start|>[get_weather(city=\"New York\", date=\"2027-01-30\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-one_missing-155",
+   "reply": "<|tool_call_start|>[get_weather(city=\"New York\", date=\"2027-01-11\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-one_missing-156",
+   "reply": "<|tool_call_start|>[get_weather(city=\"New York\", date=\"2027-02-20\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-one_missing-157",
+   "reply": "<|tool_call_start|>[get_weather(city=\"Coimbatore\", date=\"2023-10-05\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-one_missing-158",
+   "reply": "<|tool_call_start|>[get_weather(city=\"Leeds\", date=\"2023-10-05\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-one_missing-159",
+   "reply": "<|tool_call_start|>[get_weather(city=\"Tashkent\", date=\"2023-10-05\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-one_missing-160",
+   "reply": "<|tool_call_start|>[get_weather(city=\"Valparaiso\", date=\"2023-10-05\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-one_missing-161",
+   "reply": "<|tool_call_start|>[get_weather(city=\"Coimbatore\", date=\"2023-10-05\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-one_missing-162",
+   "reply": "<|tool_call_start|>[get_weather(city=\"Leeds\", date=\"2023-10-05\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-all_missing-163",
+   "reply": "<|tool_call_start|>[get_weather(city=\"New York\", date=\"2023-10-05\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-all_missing-164",
+   "reply": "To check the weather forecast, I need the city name and date. Could you please provide the city and date you're interested in?<|im_end|>"
+  },
+  {
+   "id": "get_weather-fragment-165",
+   "reply": "<|tool_call_start|>[get_weather(city=\"New York\", date=\"2023-10-05\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-fragment-166",
+   "reply": "<|tool_call_start|>[get_weather(city=\"New York\", date=\"2023-10-05\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-fragment-167",
+   "reply": "To check the weather, I'll need the specific city and date you're interested in. Could you please provide the city name and the date (e.g., \"2023-10-05\")?<|im_end|>"
+  },
+  {
+   "id": "get_weather-fragment-168",
+   "reply": "Could you please provide the city and date for the weather forecast?<|im_end|>"
+  },
+  {
+   "id": "get_weather-reworded-169",
+   "reply": "<|tool_call_start|>[get_weather(city=\"Coimbatore\", date=\"2023-10-06\")]<|tool_call_end|><|im_end|>"
+  },
+  {
+   "id": "get_weather-reworded-170",
+   "reply": "<|tool_call_start|>[get_weather(city=\"Leeds\", date=\"2023-10-07\")]<|tool_call_end|><|im_end|>"
+  }
+ ]
+}
