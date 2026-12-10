@@ -203,7 +203,7 @@ test("the README's headline figures come from results/summary.json", () => {
   const args = s => `${s.arguments.always} always, ${s.arguments.never} never, ${s.arguments.n - s.arguments.always - s.arguments.never} sometimes`;
   row(`The same, argument by argument (${small.arguments.n} arguments)`, args(small), args(big));
   row("Made-up values the check caught (all 171 requests)", `${small.caught} of ${small.invented}`, `${big.caught} of ${big.invented}`);
-  row("Values the user did give, wrongly flagged", `${small.falseAlarms.length} of ${small.givenSent}`, `${big.falseAlarms.length} of ${big.givenSent}`);
+  row("Values the user gave and the model sent, wrongly flagged", `${small.falseAlarms.length} of ${small.givenSent}`, `${big.falseAlarms.length} of ${big.givenSent}`);
   const both = k => small[k].n + big[k].n, has = text => assert.ok(readme.includes(text), text);
   has(`made up ${small.invented - small.oneMissing.invented} values in requests that left out everything`);
   has(`Of ${both("converted") + both("misconverted") + both("guessed") + both("kept")} reworded values across the two models, ${both("converted")} were converted correctly, ${both("misconverted")} wrongly, and ${both("guessed")} were relative dates`);
