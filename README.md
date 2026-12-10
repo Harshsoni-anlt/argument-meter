@@ -117,19 +117,25 @@ commands above, and every reply that was not a tool call is listed in `results/t
 
 This is not the first measurement of made-up tool arguments, and not the first use of a string check for them.
 
-- [When2Call](https://arxiv.org/abs/2504.18851) tests whether a model should call a tool at all, and the
-  Berkeley Function-Calling Leaderboard tests whether arguments match a reference.
-- "System 1 agents" ([arXiv 2611.21053](https://arxiv.org/abs/2611.21053)) counts fabricated values on
-  underspecified requests for models from about 4B up, using a string test much like this one, and says that the
-  test undercounts. A first reading found no figure in it for what the test catches and what it wrongly flags.
-- SAAG ([arXiv 2607.18245](https://arxiv.org/abs/2607.18245)) reports value-hallucination rates for three models
-  of about 3B with deterministic matching; again no catch or false-alarm rate against labels was found.
+- [When2Call](https://arxiv.org/abs/2504.18851) tests when a model should call a tool, ask a follow-up question or
+  say it cannot answer. One of its counts is "parameter hallucination": the model picks a tool call when a required
+  value is missing. That count comes from multiple-choice answers, not from argument values. The paper describes the
+  Berkeley Function-Calling Leaderboard as checking whether the correct tool was called with the correct parameters.
+- "System 1 agents" ([arXiv 2611.21053](https://arxiv.org/abs/2611.21053)) counts invented argument values in the
+  tool calls of nine local models, the smallest 4B. A second count covers 174 requests that leave out a required
+  value. A value passes its check if it is in the request, and also if it matches the label, the tool schema or an
+  option the system's compiler offered. The authors say the check undercounts. They correct their rates with a
+  precision measured in a review of 200 flagged values, but the paper prints neither that precision nor a catch rate.
+- SAAG ([arXiv 2607.18245](https://arxiv.org/abs/2607.18245)) reports a value hallucination rate for three models of
+  about 3B. Its score uses exact match and lexical overlap with the request. Ground truth enters only the end-to-end
+  scores. The authors note that correct values worded unlike the request will be flagged, and give no rate for that.
 
-Papers call the failure argument-level or value hallucination. What this project adds is narrow: what the plain
-check catches and what it wrongly flags, against an answer key known by construction; a model small enough to
-run in a browser tab (350M); and a page where you can watch it happen. Its 4B numbers are not comparable with
-those papers': different requests, different settings. One day of searching found no published catch and
-false-alarm rates for such a check; that is not proof that none exist.
+The papers' terms are invented value, fabricated content, value hallucination and parameter hallucination. What this
+project adds is narrow: the check's catch rate and its false-alarm rate on values the user did give, both against an
+answer key known by construction. One of its models is small enough to run in a browser tab (350M), and a page lets
+you watch it happen. The 4B numbers are not comparable with those papers': different requests, different settings.
+One day of searching found no published catch rate or false-alarm rate for such a check. The nearest is System 1's
+precision review, whose figure is not printed. That is not proof that none exist.
 
 ## Files
 
