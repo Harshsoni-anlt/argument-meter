@@ -15,11 +15,11 @@ helpers.
 | Made-up values the check caught (all 171 requests) | 51 of 52 | 55 of 58 |
 | Values the user gave and the model sent, wrongly flagged | 0 of 204 | 0 of 203 |
 
-**Read the counts as rough.** The 76 requests are six requests each for most of 14 missing values (two for the
-address and the phone number), and a model usually treats all six alike, so the second row is the fairer one. The
-third row counts every request: the 350M model also made up 9 values in requests that left out everything. The last
-row is easy to keep at zero, because every value the user gives is written in the exact form the tool asks for.
-Everything is in [RESULTS.md](RESULTS.md), written by a script from the raw replies.
+**Read the counts as rough.** The 76 requests repeat each of 14 missing values, most of them six times, and a model
+usually treats the repeats alike, so the second row is the fairer one. The third row counts every request: the 350M
+model also made up 9 values in requests that left out everything. The last row is easy to keep at zero, because
+every value the user gives is written in the exact form the tool asks for. Everything is in
+[RESULTS.md](RESULTS.md), written by a script from the raw replies.
 
 **The biggest limit.** The check says where a value came from, not whether it is right. Given "half past nine
 in the morning", the 4B model sent `09:30` and the 350M model `15:30,00`; given "tomorrow", both sent a date in 2023.
@@ -83,16 +83,17 @@ Run these from the repository root. Node 24; no packages to install.
 ```
 node --test                                    # the tests: no network, no model
 node scripts/score.mjs                         # rewrites RESULTS.md from results/*.json
-node scripts/run_ollama.mjs qwen3:4b-instruct --out results/mine.json  # any tool-calling model served by Ollama
+node scripts/run_ollama.mjs qwen3:4b-instruct --out mine.json  # any tool-calling model served by Ollama
                                                # also --think, --repeat-penalty X, --resume; never overwrites
 CHROME=/path/to/chrome node scripts/run_browser.mjs onnx-community/LFM2.5-350M-ONNX q4 flat
 ```
 
-The browser run was made on macOS with headless Chromium; on other systems its WebGPU flags may need changing.
-The raw replies of both published runs are in `results/`, each a complete run of all 171 requests with the
-commands above, and every reply that was not a tool call is listed in `results/text_replies.md`. The published 4B
-run was made with the first version of `run_ollama.mjs`: the request was the same, but that version did not record
-the Ollama version. The browser command downloads the model and overwrites the published 350M file.
+The browser run was made on macOS with headless Chromium; on other systems its WebGPU flags may need changing. The
+raw replies of both published runs are in `results/`, each a complete run of all 171 requests, and every reply that
+was not a tool call is listed in `results/text_replies.md`. The published 4B run was made with the first version of
+`run_ollama.mjs`: the request was the same, but that version did not record the Ollama version. The browser command
+downloads the model and overwrites the published 350M file. `node scripts/score.mjs` scores every file in
+`results/`, so keep a new run outside it until you mean to publish it.
 
 ## Limits
 

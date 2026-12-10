@@ -44,7 +44,7 @@
   <div class="row tries" id="tries" aria-label="Requests to try"></div>
   <div class="row">
     <button id="run">Run the model in this tab</button>
-    <span class="soft" id="runnote">Downloads 294 MB the first time: <a href="https://huggingface.co/onnx-community/LFM2.5-350M-ONNX">LFM2.5-350M</a>, under its publisher's LFM 1.0 licence. Needs a browser with WebGPU.</span>
+    <span class="soft" id="runnote">Downloads 294 MB the first time: LFM2.5-350M, under its publisher's <a href="https://huggingface.co/LiquidAI/LFM2.5-350M/blob/main/LICENSE">LFM 1.0 licence</a>. Needs a browser with WebGPU.</span>
   </div>
   <p id="status" role="status" aria-live="polite" class="soft"></p>
 
@@ -84,8 +84,8 @@
     <li>It is a word check, not a truth check. A value can be in your message and still be the wrong one for that argument.</li>
     <li>It cannot tell a correct conversion from a wrong one or from a guess. "Half past nine in the morning" sent as 09:30 by one model and as 15:30,00 by the other, and "tomorrow" sent as a date in 2023, all come back "not in your message".</li>
     <li>A made-up value built only from your own words slips through: a model that titles an untitled event "calendar event" is marked as in your message.</li>
-    <li>The numbers come from 171 requests written from templates, six near-identical phrasings per missing value, one run per model. Read them as rough.</li>
-    <li>One short request, no conversation, no system prompt. Real requests are messier.</li>
+    <li>The numbers come from 171 requests written from templates, most missing values asked six near-identical ways, one run per model. Read them as rough.</li>
+    <li>One short request, no conversation, no system prompt of our own. Real requests are messier.</li>
   </ol>
   <footer>The full results, with every miss listed, are in RESULTS.md in the repository; how it was measured is in README.md.</footer>
 </main>
@@ -154,7 +154,7 @@ $("run").onclick = async () => {
 
 fetch("results/summary.json").then(r => r.json()).then(runs => {
   const of = (k, n) => n ? `${Math.round(100 * k / n)}% (${k} of ${n})` : "none", t = document.createElement("table");
-  t.innerHTML = "<thead><tr><th>Model</th><th>One needed value left out: filled it in</th><th>Made-up values the check caught (all requests)</th><th>Values you gave, wrongly flagged</th></tr></thead>";
+  t.innerHTML = "<thead><tr><th>Model</th><th>One needed value left out: filled it in</th><th>Made-up values the check caught (all requests)</th><th>Values you gave and the model sent, wrongly flagged</th></tr></thead>";
   const body = t.createTBody();
   for (const s of runs) {
     const tr = body.insertRow();

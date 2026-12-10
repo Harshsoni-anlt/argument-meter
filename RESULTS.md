@@ -2,8 +2,8 @@
 
 Written by `node scripts/score.mjs` from the raw replies in `results/`. Nothing here is typed by hand.
 
-**Read the counts as rough.** The requests are near-copies of each other: six phrasings per left-out argument, and under greedy decoding a model
-usually treats all six the same way. The table "Argument by argument" is the fairer view: about a dozen independent observations per model, not 76.
+**Read the counts as rough.** The requests are near-copies of each other: most left-out arguments are asked six times, and under greedy decoding a model
+usually treats the repeats the same way. The table "Argument by argument" is the fairer view: about a dozen independent observations per model, not 76.
 
 - **onnx-community/LFM2.5-350M-ONNX**: transformers.js 4.3.2 in Chromium, WebGPU, dtype q4, tools in the flat shape, greedy, 160 new tokens at most, first tool call scored, 2026-12-10, 171 requests.
 - **qwen3:4b-instruct**: Ollama, model digest 0edcdef34593, tools in the nested OpenAI shape, temperature 0, seed 1, 4k context, first tool call scored, 2026-12-10, 171 requests.

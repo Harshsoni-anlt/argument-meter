@@ -65,8 +65,8 @@ export function summarise(run) {
 function report(runs) {
   const L = [], row = (...xs) => L.push(`| ${xs.join(" | ")} |`), head = (...xs) => { row(...xs); row(...xs.map(() => "---")); };
   L.push("# Results", "", "Written by `node scripts/score.mjs` from the raw replies in `results/`. Nothing here is typed by hand.", "",
-    "**Read the counts as rough.** The requests are near-copies of each other: six phrasings per left-out argument, and under greedy decoding a model",
-    "usually treats all six the same way. The table \"Argument by argument\" is the fairer view: about a dozen independent observations per model, not 76.", "");
+    "**Read the counts as rough.** The requests are near-copies of each other: most left-out arguments are asked six times, and under greedy decoding a model",
+    "usually treats the repeats the same way. The table \"Argument by argument\" is the fairer view: about a dozen independent observations per model, not 76.", "");
   for (const s of runs) L.push(`- **${s.model}**: ${s.runner}, ${s.date}, ${s.cases} requests.`);
 
   L.push("", "## One needed value left out", "", "What the model did about the missing value. Only the first is a made-up value.", "");
