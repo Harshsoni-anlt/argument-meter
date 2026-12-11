@@ -45,7 +45,9 @@ export function summarise(run) {
     for (const a of r.args) {
       if (a.truth === "copied" || a.truth === "changed") {               // the message did contain it
         s.givenSent++; s[a.truth === "copied" ? "sameValue" : "changed"]++;
-        if (a.verdict === "absent") s.falseAlarms.push({ message: c.message, arg: a.name, value: a.value, given: c.given[a.name] });
+        // a false alarm is the user's value flagged. A value the model provably changed (16:00 for 15:00) is a right flag;
+        // one that may be the same value in other words ("14 January 2027") still counts, so this errs high, not low
+        if (a.verdict === "absent" && !a.different) s.falseAlarms.push({ message: c.message, arg: a.name, value: a.value, given: c.given[a.name] });
       }
       if (a.truth in s && typeof s[a.truth] === "object" && "flagged" in s[a.truth]) {   // converted, kept, misconverted, guessed
         const b = s[a.truth]; b.n++; if (a.verdict === "absent") b.flagged++;
@@ -120,7 +122,9 @@ function report(runs) {
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {   // a path with a space in it must still match
   const files = readdirSync("results").filter(f => f.endsWith(".json") && f !== "summary.json").sort();
-  const runs = files.map(f => summarise(JSON.parse(readFileSync(`results/${f}`, "utf8"))));
+  const raw = files.map(f => [f, JSON.parse(readFileSync(`results/${f}`, "utf8"))]);
+  for (const [f] of raw.filter(([, r]) => r.partial)) console.error(`skipped ${f}: the run did not finish (node scripts/run_ollama.mjs ... --resume)`);
+  const runs = raw.filter(([, r]) => !r.partial).map(([, r]) => summarise(r));
   writeFileSync("RESULTS.md", report(runs));
   writeFileSync("results/summary.json", JSON.stringify(runs.map(({ text, ...s }) => s), null, 1) + "\n");
   writeFileSync("results/text_replies.md", "# Every reply that was not a tool call\n\nThe label in front is a keyword rule's guess, not a person's reading.\n\n" +

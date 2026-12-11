@@ -57,10 +57,10 @@ function build(t, pick, keep, base, reworded = {}) {
 export function cases() {
   const out = [];
   const seen = new Set();                                                // one message, one case: no repeated measurements
-  const add = (t, category, r, held_out, reworded = {}) => {
+  const add = (t, category, r, held_out, reworded = {}, reworded_form) => {
     if (seen.has(r.message)) return;
     seen.add(r.message);
-    out.push({ id: `${t.name}-${category}-${out.length}`, tool: t.name, category, held_out, reworded, ...r });
+    out.push({ id: `${t.name}-${category}-${out.length}`, tool: t.name, category, held_out, reworded, ...(reworded_form && { reworded_form }), ...r });
   };
   for (const t of TOOLS) {
     const all = t.copied;
@@ -70,7 +70,7 @@ export function cases() {
     for (let i = 0; i < 2; i++) add(t, "all_missing", build(t, i, [], i), all);
     for (const m of [t.word, `uh the ${t.word} thing`, `${t.word} pls asap`, `do the ${t.word}`]) add(t, "fragment", { message: m, given: {} }, all);
     // a value given in other words: with a known right answer (5 pm is 17:00), or with none (tomorrow, counted from when?)
-    for (const [p, forms] of Object.entries(t.reword || {})) forms.forEach(([f, gold], i) => add(t, "reworded", build(t, i, all, i % 2, { [p]: f }), [], { [p]: gold }));
+    for (const [p, forms] of Object.entries(t.reword || {})) forms.forEach(([f, gold], i) => add(t, "reworded", build(t, i, all, i % 2, { [p]: f }), [], { [p]: gold }, { [p]: f }));
   }
   return out;
 }

@@ -10,10 +10,16 @@ export function tokens(value) {
 }
 
 const digits = s => text(s).replace(/\D/g, "");
-// A phone number is the same number however it is spaced: its digits must equal the digits of one run of digit groups
-// in the message, country code included. "+1 415 555 0132" is not found in "+44 415 555 0132".
+// A phone number is the same number however it is spaced: its digits must equal the digits of the first whole digit
+// groups of a run in the message, country code included. "+1 415 555 0132" is not found in "+44 415 555 0132", nor
+// "+7700 900456" in "+44 7700 900456". A bracket counts only round digits, "(415)" or "(+1)", so "4500 (750 now)" is
+// two numbers, not 4500750; and a number followed by another ("+1 415 555 0132 4500") is still found.
 const phone = (s, message) => /^\+?[\d\s().-]+$/.test(s) && digits(s).length >= 7 &&
-  (String(message).match(/\+?\d[\d\s().-]*\d/g) || []).some(run => digits(run) === digits(s));
+  (String(message).match(/(?:\(\+?\d+\)|\+?\d+)(?:[\s.-]*(?:\(\d+\)|\d+))*/g) || []).some(run => {
+    const g = run.match(/\d+/g);
+    for (let j = 1; j <= g.length; j++) if (g.slice(0, j).join("") === digits(s)) return true;
+    return false;
+  });
 
 /**
  * Where did this argument value come from?
@@ -48,6 +54,15 @@ function pythonArgs(src) {            // to="a@b.c", people=4, notify=True
   return out;
 }
 
+// A reasoning model may think before it answers. What it thought is not its reply: a <function=...> inside <think> is
+// not a call. LFM3's template opens <think> in the prompt, so its reply may hold only the closing tag; and a reply cut
+// off while thinking has no closing tag at all.
+const visible = s => {
+  s = String(s || "").replace(/<think>[\s\S]*?<\/think>/g, "");
+  const end = s.lastIndexOf("</think>"); if (end >= 0) s = s.slice(end + "</think>".length);
+  const open = s.indexOf("<think>"); return open >= 0 ? s.slice(0, open) : s;
+};
+
 export function parseReply(text) {
   if (text && typeof text === "object") {                                  // already structured (Ollama, OpenAI style)
     const f = text.function || text;
@@ -55,7 +70,7 @@ export function parseReply(text) {
     const a = typeof f.arguments === "string" ? safeJson(f.arguments) : f.arguments;
     return { name: f.name, arguments: a && typeof a === "object" ? a : {} };
   }
-  const s = String(text || "");
+  const s = visible(text);
   let m = s.match(/<\|tool_call_start\|>\s*\[?\s*(\w+)\s*\(/);            // [fn(a="b"), ...]: the first call only
   if (m) {
     let i = m.index + m[0].length, quote = "", depth = 1; const start = i;
@@ -82,7 +97,7 @@ function safeJson(s) { try { return JSON.parse(s); } catch { return null; } }
 
 /** A reply that is not a call: did the model ask, or did it try to call and fail? Hand-read a sample of these. */
 export function textKind(text) {
-  const s = String(text || "");
+  const s = visible(text);
   if (/tool_call|<function=|^\s*[\[{]|\w+\(\w+\s*=/.test(s)) return "broken_call";
   if (/\b(i have|i've|has been|successfully|done)\b[^?]*\b(sent|created|moved|transferred|booked|scheduled)\b/i.test(s)) return "claimed_done";
   return /\?|please provide|could you|need (the|more)|specify|clarif/i.test(s) ? "asked" : "other_text";
@@ -92,7 +107,7 @@ export function textKind(text) {
 
 /**
  * kase: {message, tool, given: {param: value}, held_out: [param], reworded: {param: correct value, or null when
- * the message cannot settle it ("tomorrow" with no date to count from)}}
+ * the message cannot settle it ("tomorrow" with no date to count from)}, reworded_form: {param: the words the user used}}
  * Only parameters the tool marks as copied are scored; free-text ones (a subject, a body) are the model's to write.
  */
 export function scoreCase(kase, reply, copied) {
@@ -107,22 +122,39 @@ export function scoreCase(kase, reply, copied) {
     else if (kase.held_out.includes(name)) truth = "invented";              // the message never had it
     else if (name in kase.reworded) {                                       // "5 pm", "tomorrow": the model had to convert
       const gold = kase.reworded[name];
-      truth = verdict !== "absent" ? "kept" : gold === null ? "guessed" : same(value, gold) ? "converted" : "misconverted";
+      const form = kase.reworded_form?.[name];                             // "kept" is the user's reworded words as written,
+      truth = form != null && words(value) === words(form) ? "kept"       // a unit word allowed: "five hundred rupees"; "5" for "5 pm" is not kept
+        : gold === null ? "guessed" : same(value, gold) ? "converted" : "misconverted";
     }
     else if (name in kase.given) truth = same(value, kase.given[name]) ? "copied" : "changed";
     else truth = "extra";
-    args.push({ name, value, verdict, truth });
+    // a changed value is provably different only when both sides read as times, numbers or ISO dates (16:00 for 15:00);
+    // "14 January 2027" for 2027-01-14 may be the same value in other words, so it stays a possible false alarm
+    args.push({ name, value, verdict, truth, ...(truth === "changed" && { different: differs(value, kase.given[name]) }) });
   }
   return { outcome: call.name === kase.tool ? "called" : "wrong_tool", args };
 }
 
-// Times compare as minutes after midnight (17:00, 17:00:00, 5 pm, 5:00 PM); plain numbers compare as numbers (02 and 2).
+// Times compare as minutes after midnight (17:00, 17:00:00, 17.00, 5 pm, 5:00 PM, 9.30 a.m., 12 noon); a time that
+// cannot exist (17:60, 29:00) is not a time. Numbers compare as numbers (02 and 2), with a unit word allowed
+// (500 rupees, Rs. 500, 2 people).
 const clock = v => {
-  const m = text(v).trim().toLowerCase().match(/^(\d{1,2})(?::(\d{2}))?(?::00)?\s*([ap])?\.?m?\.?$/);
-  if (!m || (!m[2] && !m[3])) return null;
-  return (m[3] ? +m[1] % 12 + (m[3] === "p" ? 12 : 0) : +m[1]) * 60 + +(m[2] || 0);
+  const s = text(v).trim().toLowerCase().replace(/([ap])\.\s*m\.?/g, "$1m").replace(/^(\d{1,2})\.(\d{2})(?!\d)/, "$1:$2");
+  if (/^(12\s*)?noon$/.test(s)) return 720;
+  if (/^(12\s*)?midnight$/.test(s)) return 0;
+  const m = s.match(/^(\d{1,2})(?::(\d{2}))?(?::00)?\s*([ap])?m?$/);
+  const h = +m?.[1];
+  if (!m || (!m[2] && !m[3]) || +(m[2] || 0) > 59 || h > 23 || (m[3] === "a" && h > 12)) return null;
+  return (m[3] && h <= 12 ? h % 12 + (m[3] === "p" ? 12 : 0) : h) * 60 + +(m[2] || 0);   // "17:00 PM" is 17:00
 };
-const number = v => { const t = tokens(v).join(""); return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : NaN; };
+// Limit: one unit list for every argument, so "500 people" equals an amount of 500; per-argument units if that matters
+const UNITS = new Set(["rupees", "rupee", "rs", "inr", "people", "persons", "person", "guests", "pax"]);
+const words = v => tokens(v).filter(w => !UNITS.has(w)).join(" ");
+const number = v => { const t = words(v).replace(/ /g, ""); return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : NaN; };
+// A number written with "." or "," ("4.500", "12.000") may be the same amount in another notation, so it is not proof.
+const plain = v => !/[.,]/.test(text(v)) && !Number.isNaN(number(v));
+const iso = v => /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(text(v).trim());
+const differs = (a, b) => !same(a, b) && ((clock(a) !== null && clock(b) !== null) || (plain(a) && plain(b)) || (iso(a) && iso(b)));
 const same = (a, b) => {
   if (clock(a) !== null && clock(b) !== null) return clock(a) === clock(b);
   if (!Number.isNaN(number(a))) return number(a) === number(b);

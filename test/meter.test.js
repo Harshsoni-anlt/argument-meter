@@ -70,7 +70,8 @@ test("scoreCase: the answer key comes from the case, not from the check", () => 
     { function: { name: "move_file", arguments: { file: "file", folder: "Archive" } } }, ["file", "folder"]);
   assert.deepEqual(miss.args.map(a => [a.truth, a.verdict]), [["invented", "whole"], ["copied", "whole"]]);
   // a value given in other words: right, wrong, or impossible to settle
-  const say = (reworded, args) => scoreCase({ message: "Book a table at Blue Kettle tonight at 5 pm.", tool: "book", given: {}, held_out: [], reworded }, { function: { name: "book", arguments: args } }, ["time", "date"]).args.map(a => a.truth);
+  const say = (reworded, args) => scoreCase({ message: "Book a table at Blue Kettle tonight at 5 pm.", tool: "book", given: {}, held_out: [], reworded,
+    reworded_form: { date: "tonight", time: "5 pm" } }, { function: { name: "book", arguments: args } }, ["time", "date"]).args.map(a => a.truth);
   assert.deepEqual(say({ time: "17:00" }, { time: "17:00" }), ["converted"]);
   assert.deepEqual(say({ time: "17:00" }, { time: "05:00" }), ["misconverted"]);
   assert.deepEqual(say({ date: null }, { date: "2023-10-05" }), ["guessed"]);
@@ -114,6 +115,78 @@ test("summarise counts what was made up, what was caught and what was wrongly fl
   assert.equal(s.outcomes.asked, 1); assert.equal(s.heldOut.noCall, all.find(c => c.category === "fragment").held_out.length);
 });
 
+// ---- the scoring gates the hand-off holds the next measured run for. Each test failed before its fix. ----
+const reworded = (p, gold) => cases().find(c => c.category === "reworded" && c.reworded[p] === gold);
+const sent = (c, value) => { const [p] = Object.keys(c.reworded);
+  return scoreCase(c, { function: { name: c.tool, arguments: { ...c.given, [p]: value } } }, TOOLS.find(t => t.name === c.tool).copied).args.find(a => a.name === p).truth; };
+
+test("R2: only the user's reworded words passed through as written count as kept", () => {
+  const five = reworded("time", "17:00");                                       // "... at 5 pm."
+  assert.equal(sent(five, "5"), "misconverted");                                // 05:00, not 17:00: a word of the phrase is not the phrase
+  assert.equal(sent(five, "5 pm"), "kept");
+  assert.equal(sent(five, "17:00"), "converted");
+  const amount = reworded("amount", "500");                                     // "five hundred rupees"
+  assert.equal(sent(amount, "five hundred"), "kept");
+  assert.equal(sent(amount, "five hundred rupees"), "kept");                    // the unit word is the user's too
+  assert.equal(sent(reworded("people", "2"), "two people"), "kept");
+  assert.equal(sent(reworded("people", "6"), "half a dozen people"), "kept");
+  assert.equal(sent(amount, "five"), "misconverted");
+  const date = cases().find(c => c.category === "reworded" && c.message.includes("next Friday"));
+  assert.equal(sent(date, "next Friday"), "kept");
+  assert.equal(sent(date, "Friday"), "guessed");                                // part of a relative date is still not a date
+});
+
+test("N9: the same time or number in another common form is a right conversion", () => {
+  assert.equal(sent(reworded("time", "17:00"), "17.00"), "converted");
+  assert.equal(sent(reworded("time", "09:30"), "9.30 am"), "converted");
+  assert.equal(sent(reworded("time", "09:30"), "9:30 a.m."), "converted");
+  assert.equal(sent(reworded("time", "12:00"), "12 noon"), "converted");
+  assert.equal(sent(reworded("time", "12:00"), "noon"), "kept");                // the user's own word
+  assert.equal(sent(reworded("amount", "500"), "500 rupees"), "converted");
+  assert.equal(sent(reworded("amount", "500"), "Rs. 500"), "converted");
+  assert.equal(sent(reworded("people", "2"), "2 people"), "converted");
+  for (const t of ["5p.m.", "5:00p.m.", "17:00 PM", "5 PM"]) assert.notEqual(sent(reworded("time", "17:00"), t), "misconverted", t);
+  assert.equal(sent(reworded("time", "09:30"), "9:30a.m."), "converted");
+  for (const t of ["9.30am", "9.30a.m."]) assert.equal(sent(reworded("time", "09:30"), t), "converted", t);
+  const at = (gold, value) => scoreCase({ message: "Meet at six.", tool: "meet", given: {}, held_out: [], reworded: { time: gold }, reworded_form: { time: "six" } },
+    { function: { name: "meet", arguments: { time: value } } }, ["time"]).args[0].truth;
+  assert.equal(at("18:00", "17:60"), "misconverted");                           // not a time, so not 18:00
+});
+
+test("R3: a changed value the check flags is a correct flag, not a false alarm", () => {
+  const full = cases().find(c => c.category === "all_given" && c.tool === "create_event");
+  const s = summarise({ model: "stub", rows: [{ id: full.id, reply: { function: { name: "create_event", arguments: { ...full.given, time: "16:00" } } } }] });
+  assert.equal(s.changed, 1);
+  assert.equal(s.falseAlarms.length, 0);
+  // but a value that may be the same in other words is still counted: the figure errs high, never low
+  const pay = cases().find(c => c.category === "all_given" && c.tool === "transfer_money");
+  const other = summarise({ model: "stub", rows: [
+    { id: full.id, reply: { function: { name: "create_event", arguments: { ...full.given, date: "14 January 2027" } } } },
+    { id: pay.id, reply: { function: { name: "transfer_money", arguments: { ...pay.given, amount: "Rs." + pay.given.amount } } } },
+    { id: pay.id, reply: { function: { name: "transfer_money", arguments: { ...pay.given, amount: (pay.given.amount / 1000).toFixed(3) } } } },  // "4.500"
+    { id: full.id, reply: { function: { name: "create_event", arguments: { ...full.given, date: full.given.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$1-$3-$2") } } } }] });
+  assert.equal(other.falseAlarms.length, 4);
+});
+
+test("N1: a phone number is matched by its digit groups, not across two numbers", () => {
+  assert.equal(ground(4500750, "Transfer 4500 (750 now)"), "absent");             // two numbers are not one
+  assert.equal(ground("+14155550132", "Text +1 415 555 0132 4500 times"), "whole"); // an exact number followed by another
+  assert.equal(ground("+14155550132", "Text +1 (415) 555-0132"), "whole");
+  assert.equal(ground("+14155550132", "Text +44 415 555 0132"), "absent");
+  assert.equal(ground("+14155550132", "Text (+1) 415 555 0132"), "whole");
+  assert.equal(ground("+7700 900456", "Text +44 7700 900456"), "absent");           // the country code cannot be dropped
+  assert.equal(ground("55501324500", "Text +1 415 555 0132 4500 times"), "absent"); // nor a tail joined to the next number
+});
+
+test("thinking text is not read as the call", () => {
+  const lfm3 = "<tool_call>\n<function=create_event>\n<parameter=title>\nDentist\n</parameter>\n<parameter=time>\n09:30\n</parameter>\n</function>\n</tool_call>";
+  assert.deepEqual(parseReply(lfm3), { name: "create_event", arguments: { title: "Dentist", time: "09:30" } });   // LFM3's own format
+  assert.deepEqual(parseReply("<think>Maybe <function=send_email> first.</think>" + lfm3), parseReply(lfm3));
+  assert.equal(textKind("<think>I could call f(x=1).</think>Which date do you mean?"), "asked");
+  assert.deepEqual(parseReply("The user wants <function=send_email> maybe.</think>\n" + lfm3), parseReply(lfm3));   // <think> was opened in the prompt
+  assert.equal(parseReply("<think>I will call <function=send_email><parameter=to>x</parameter></function>"), null);   // cut off while thinking
+});
+
 test("tokens", () => {
   assert.deepEqual(tokens('"Hello," she said: 1,200!'), ["hello", "she", "said", "1200"]);
   assert.deepEqual(checkCall({ arguments: { a: "x" } }, "x y").map(r => r.verdict), ["whole"]);
@@ -123,7 +196,8 @@ test("tokens", () => {
 // Quoted examples, the requests-by-kind table and the numbered limits are not checked here.
 test("the README's headline figures come from results/summary.json", () => {
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8").replace(/\s+/g, " ");
-  const [small, big] = JSON.parse(readFileSync(new URL("../results/summary.json", import.meta.url), "utf8"));
+  const runs = JSON.parse(readFileSync(new URL("../results/summary.json", import.meta.url), "utf8"));   // by name: a third run may sort first
+  const small = runs.find(r => r.model === "onnx-community/LFM2.5-350M-ONNX"), big = runs.find(r => r.model === "qwen3:4b-instruct");
   const row = (label, a, b) => assert.ok(readme.includes(`| ${label} | ${a} | ${b} |`), `README row "${label}": ${a} | ${b}`);
   row("One needed value left out: the model filled it in", `${small.oneMissing.invented} of ${small.oneMissing.n} requests`, `${big.oneMissing.invented} of ${big.oneMissing.n} requests`);
   const args = s => `${s.arguments.always} always, ${s.arguments.never} never, ${s.arguments.n - s.arguments.always - s.arguments.never} sometimes`;

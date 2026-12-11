@@ -82,6 +82,7 @@ Run these from the repository root. Node 24; no packages to install.
 node --test                                    # the tests: no network, no model
 node scripts/score.mjs                         # rewrites RESULTS.md from results/*.json
 node scripts/run_ollama.mjs qwen3:4b-instruct  # any tool-calling model served by Ollama on this machine
+                                               # also --think, --repeat-penalty X, --out file, --resume
 CHROME=/path/to/chrome node scripts/run_browser.mjs onnx-community/LFM2.5-350M-ONNX q4 flat
 ```
 
