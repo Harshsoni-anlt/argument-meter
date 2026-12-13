@@ -21,3 +21,5 @@ jobs:
       - run: node --test
       # the published tables must be exactly what the scorer writes from the raw replies
       - run: node scripts/score.mjs && git diff --exit-code -- RESULTS.md results/
+      # so must the placeholder labels, by the rules in labels/RULES.md
+      - run: node scripts/label_fills.mjs && git diff --exit-code -- labels/
