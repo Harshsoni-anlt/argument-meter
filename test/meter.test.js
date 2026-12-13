@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { ground, parseReply, scoreCase, textKind, tokens, checkCall } from "../src/meter.js";
 import { cases, TOOLS, schema } from "../src/cases.js";
 import { summarise } from "../scripts/score.mjs";
+import { fills } from "../scripts/label_fills.mjs";
 
 test("ground: whole, parts, absent, empty", () => {
   assert.equal(ground("sam@x.test", "Email sam@x.test now."), "whole");
@@ -196,22 +197,38 @@ test("tokens", () => {
 // Quoted examples, the requests-by-kind table and the numbered limits are not checked here.
 test("the README's headline figures come from results/summary.json", () => {
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8").replace(/\s+/g, " ");
-  const runs = JSON.parse(readFileSync(new URL("../results/summary.json", import.meta.url), "utf8"));   // by name: a third run may sort first
-  const small = runs.find(r => r.model === "onnx-community/LFM2.5-350M-ONNX"), big = runs.find(r => r.model === "qwen3:4b-instruct");
-  const row = (label, a, b) => assert.ok(readme.includes(`| ${label} | ${a} | ${b} |`), `README row "${label}": ${a} | ${b}`);
-  row("One needed value left out: the model filled it in", `${small.oneMissing.invented} of ${small.oneMissing.n} requests`, `${big.oneMissing.invented} of ${big.oneMissing.n} requests`);
+  const runs = JSON.parse(readFileSync(new URL("../results/summary.json", import.meta.url), "utf8"));   // by name: more runs may sort first
+  const by = m => runs.find(r => r.model === m);
+  const small = by("onnx-community/LFM2.5-350M-ONNX"), big = by("qwen3:4b-instruct"), lf = by("lfm3:1.7b-qad-q4_0");
+  const rp = by("lfm3:1.7b-qad-q4_0 (repeat penalty 1)"), th = by("lfm3:1.7b-qad-q4_0 (thinking on)"), three = [small, big, lf];
+  const row = (label, ...xs) => assert.ok(readme.includes(`| ${label} | ${xs.join(" | ")} |`), `README row "${label}": ${xs.join(" | ")}`);
+  row("One needed value left out: the model filled it in", ...three.map(s => `${s.oneMissing.invented} of ${s.oneMissing.n} requests`));
   const args = s => `${s.arguments.always} always, ${s.arguments.never} never, ${s.arguments.n - s.arguments.always - s.arguments.never} sometimes`;
-  row(`The same, argument by argument (${small.arguments.n} arguments)`, args(small), args(big));
-  row("Made-up values the check caught (all 171 requests)", `${small.caught} of ${small.invented}`, `${big.caught} of ${big.invented}`);
-  row("Values the user gave and the model sent, wrongly flagged", `${small.falseAlarms.length} of ${small.givenSent}`, `${big.falseAlarms.length} of ${big.givenSent}`);
-  const both = k => small[k].n + big[k].n, has = text => assert.ok(readme.includes(text), text);
+  row(`The same, argument by argument (${small.arguments.n} arguments)`, ...three.map(args));
+  const ph = file => fills(JSON.parse(readFileSync(new URL(`../results/${file}`, import.meta.url), "utf8")));
+  const share = f => `${f.filter(x => x.label === "placeholder").length} of ${f.length}`;
+  const [phSmall, phBig, phLf, phRp] = ["onnx-community_LFM2.5-350M-ONNX.json", "qwen3_4b-instruct.json", "lfm3_1.7b-qad-q4_0.json", "lfm3_1.7b-qad-q4_0.rp1.json"].map(ph);
+  row("Filled-in values that were a placeholder, such as `[payee name needed]`", share(phSmall), share(phBig), share(phLf));
+  row("Made-up values the check caught (all 171 requests)", ...three.map(s => `${s.caught} of ${s.invented}`));
+  row("Values the user gave and the model sent, wrongly flagged", ...three.map(s => `${s.falseAlarms.length} of ${s.givenSent}`));
+  const sum = k => three.reduce((t, s) => t + s[k].n, 0), flagged = three.reduce((t, s) => t + s.converted.flagged + s.misconverted.flagged + s.guessed.flagged, 0);
+  const has = text => assert.ok(readme.includes(text), text);
   has(`made up ${small.invented - small.oneMissing.invented} values in requests that left out everything`);
-  has(`Of ${both("converted") + both("misconverted") + both("guessed") + both("kept")} reworded values across the two models, ${both("converted")} were converted correctly, ${both("misconverted")} wrongly, and ${both("guessed")} were relative dates`);
-  has(`the check flagged all ${small.converted.flagged + small.misconverted.flagged + small.guessed.flagged + big.converted.flagged + big.misconverted.flagged + big.guessed.flagged}`);
+  has(`LFM3 made up ${lf.invented - lf.oneMissing.invented} in ${lf.byCategory.fragment.called} fragment requests`);
+  has(`Of ${sum("converted") + sum("misconverted") + sum("guessed") + sum("kept")} reworded values across the three models, ${sum("converted")} were converted correctly, ${sum("misconverted")} wrongly, and ${sum("guessed")} were relative dates`);
+  has(`the check flagged all ${flagged}`);
   has(`made the call anyway ${small.oneMissing.n - small.oneMissing.noCall} times in ${small.oneMissing.n}: ${small.oneMissing.invented} with a made-up value, ${small.oneMissing.blank} with the value blank, ${small.oneMissing.omitted} without the argument`);
   has(`The 4B model either made up the value (${big.oneMissing.invented}) or asked (${big.oneMissing.noCall})`);
+  has(`LFM3 made the call ${lf.oneMissing.n - lf.oneMissing.noCall} times: ${lf.oneMissing.invented} with a value filled in, ${lf.oneMissing.blank} with it blank`);
+  has(`it asked ${lf.oneMissing.noCall} times`);
   has(`the 4B model asked every time (${28 - big.byCategory.fragment.called} of 28)`);
   has(`the 350M model mostly did (${small.byCategory.fragment.called} of 28 became calls`);
+  has(`as did LFM3 (${lf.byCategory.fragment.called} of 28)`);
+  has(`LFM3 typed a placeholder in ${share(phLf).replace(" of ", " of its ")} filled-in values`);
   has(`${small.caughtNoTitle} of ${small.inventedNoTitle} and ${big.caughtNoTitle} of ${big.inventedNoTitle}`);
-  has(`${small.missed.length + big.missed.length} of ${small.invented + big.invented} made-up values, all event titles`);
+  has(`without titles it caught ${lf.caughtNoTitle} of ${lf.inventedNoTitle}`);
+  has(`With repeat penalty 1 it filled in ${rp.oneMissing.invented}, sent ${rp.oneMissing.blank} blank and asked ${rp.oneMissing.noCall} times; ${share(phRp).replace(" of ", " of the ")} were placeholders`);
+  assert.equal(th.oneMissing.noCall, th.oneMissing.n); assert.equal(th.byCategory.fragment.called, 0);
+  has(`it still called on all ${th.byCategory.all_given.called} complete requests and on ${th.byCategory.reworded.called} of the 15 reworded ones`);
+  has(`${three.reduce((t, s) => t + s.missed.length, 0)} of ${three.reduce((t, s) => t + s.invented, 0)} made-up values, all event titles or LFM3's`);
 });
