@@ -84,10 +84,12 @@ What the runs showed beyond the table:
 - LFM3 typed a placeholder in 28 of its 54 filled-in values: `[payee name needed]`, `file_name`, `Event Title`,
   `restaurant`, an example.com address, `+1234567890`, an amount of `0`. Its other 26 look real; 10 of them are the
   same date, 2025-10-28. Every filled-in value of every run, with its label, is in `labels/fills.md`.
-- In 8 of LFM3's 54 filled-in values, the reply's text asked for the very value the call had just made up: 6 payees
-  (such as `[payee name needed]`, beside "Could you please provide the payee's name?") and 2 amounts of `0`. With repeat
-  penalty 1, none of its 56 did. The 4B model's re-run, which records that text, has none in 58; the published 4B
-  run did not record it. The 350M run keeps whole raw replies, which the rule does not read; none of its 43 has
+- In 8 of LFM3's 54 filled-in values, the reply's text asked for the value the call made up, all of them money
+  transfers: 6 payees (such as `[payee name needed]`, beside "Could you please provide the payee's name?") and 2
+  amounts of `0`. With repeat penalty 1 it asked for each of those 8 without making the call, and none of its 56
+  did. The 4B model's re-run records that text, and its 58 filled-in calls came with none at all; the published 4B
+  run did not record it. So the 4B model could not have scored above 0 here, and at the 4B model's repeat penalty
+  LFM3 scored 0 too. The 350M run keeps whole raw replies, which the rule does not read; none of its 43 has
   any text beside the call. The rule is in `labels/ASKED.md`, and every case is in
   `labels/asked_in_words.md`.
 - For the first two models all four misses are event titles made from the user's own words (`Event`, `calendar
@@ -153,8 +155,9 @@ downloads the model and overwrites the published 350M file. `node scripts/score.
 11. Placeholder or plausible is decided by fixed word rules (`labels/RULES.md`), not by a person's reading. A
     generic but real-looking title such as `Meeting` counts as plausible; 3 of the 4B model's titles are `Meeting`.
     A placeholder is arguably the safer failure, since a person or a check can spot it.
-12. "Asked in words" is decided by a fixed rule too (`labels/ASKED.md`), but that rule was written after the eight
-    LFM3 texts had been read, and no other recorded run has any text beside a call. It cannot be blind to them.
+12. "Asked in words" is decided by a fixed rule too (`labels/ASKED.md`), but that rule was written after a looser
+    count had found the eight LFM3 texts and three of them had been read, and no other recorded run has any text
+    beside a call. It cannot be blind to them.
 
 ## What this is not, and who did it first
 
