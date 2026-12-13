@@ -89,8 +89,12 @@ CHROME=/path/to/chrome node scripts/run_browser.mjs onnx-community/LFM2.5-350M-O
 ```
 
 The browser run was made on macOS with headless Chromium; on other systems its WebGPU flags may need changing. The
-raw replies of both published runs are in `results/`, each a complete run of all 171 requests, and every reply that
-was not a tool call is listed in `results/text_replies.md`. The published 4B run was made with the first version of
+raw replies of every published run are in `results/`, each a complete run of all 171 requests, and every reply that
+was not a tool call is listed in `results/text_replies.md`. Besides the two runs above, `results/` holds LFM3-1.7B
+(`lfm3:1.7b-qad-q4_0`) in three settings: as served, with repeat penalty 1, and with thinking on. `results/reruns/`
+holds a second run of the 4B model with the same settings. `node scripts/table.mjs` prints every run in one table and
+compares each re-run with its published run. `labels/RULES.md` sets out how `node scripts/label_fills.mjs` labels each
+filled-in value as a placeholder or a plausible value. The published 4B run was made with the first version of
 `run_ollama.mjs`: the request was the same, but that version did not record the Ollama version. The browser command
 downloads the model and overwrites the published 350M file. `node scripts/score.mjs` scores every file in
 `results/`, so keep a new run outside it until you mean to publish it.

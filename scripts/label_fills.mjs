@@ -2,6 +2,7 @@
 //   node scripts/label_fills.mjs                 writes labels/fills.md from every complete run in results/
 //   node scripts/label_fills.mjs --print <file>  prints one run's labels and writes nothing
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { cases, TOOLS } from "../src/cases.js";
 import { scoreCase } from "../src/meter.js";
 import { summarise } from "./score.mjs";
@@ -47,11 +48,12 @@ export function fills(run) {                                         // the same
 const cell = v => JSON.stringify(v).replace(/\|/g, "\\|");
 const count = f => `${f.filter(x => x.label === "placeholder").length} placeholder, ${f.filter(x => x.label === "plausible").length} plausible`;
 
-if (process.argv[2] === "--print") {
+const main = import.meta.url === pathToFileURL(process.argv[1]).href;   // importing it (the test does) writes nothing
+if (main && process.argv[2] === "--print") {
   const run = JSON.parse(readFileSync(process.argv[3], "utf8")), f = fills(run);
   for (const x of f) console.log(`${x.label.padEnd(11)} ${(x.rule || "-").padEnd(18)} ${x.tool}.${x.arg} = ${cell(x.value)}  (${x.id})`);
   console.log(`${run.model}: ${f.length} filled in: ${count(f)}`);
-} else {
+} else if (main) {
   const runs = readdirSync("results").filter(f => f.endsWith(".json") && f !== "summary.json").sort()
     .map(f => [f, JSON.parse(readFileSync(`results/${f}`, "utf8"))]).filter(([, r]) => !r.partial);
   const L = ["# Filled-in values, labelled", "", "Written by `node scripts/label_fills.mjs` from `results/`, by the rules in `labels/RULES.md`.",

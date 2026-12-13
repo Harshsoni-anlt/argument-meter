@@ -1,0 +1,2844 @@
+{
+ "settings": {
+  "model": "lfm3:1.7b-qad-q4_0",
+  "digest": "765f7bd04f18",
+  "think": false,
+  "options": {
+   "temperature": 0,
+   "seed": 1,
+   "num_ctx": 4096,
+   "repeat_penalty": 1
+  }
+ },
+ "model": "lfm3:1.7b-qad-q4_0 (repeat penalty 1)",
+ "runner": "Ollama 0.40.17, model digest 765f7bd04f18, tools in the nested OpenAI shape, think false, {\"temperature\":0,\"seed\":1,\"num_ctx\":4096,\"repeat_penalty\":1}, first tool call scored",
+ "date": "2026-12-13",
+ "rows": [
+  {
+   "id": "send_email-all_given-0",
+   "reply": {
+    "id": "call_14lr2aqs",
+    "function": {
+     "index": 0,
+     "name": "send_email",
+     "arguments": {
+      "to": "sam.okafor@northwind.test",
+      "subject": "Meeting Update",
+      "body": "The meeting has moved."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 43
+  },
+  {
+   "id": "send_email-all_given-1",
+   "reply": {
+    "id": "call_m6fipar5",
+    "function": {
+     "index": 0,
+     "name": "send_email",
+     "arguments": {
+      "to": "li.wei@harbour.test",
+      "subject": "Meeting Rescheduled",
+      "body": "The meeting has moved."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 43
+  },
+  {
+   "id": "send_email-all_given-2",
+   "reply": {
+    "id": "call_z7jr0eqn",
+    "function": {
+     "index": 0,
+     "name": "send_email",
+     "arguments": {
+      "to": "ana@quietmill.test",
+      "subject": "Meeting Update",
+      "body": "The meeting has moved."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "send_email-all_given-3",
+   "reply": {
+    "id": "call_c3iovx4p",
+    "function": {
+     "index": 0,
+     "name": "send_email",
+     "arguments": {
+      "to": "t.novak@pinegate.test",
+      "subject": "Meeting Rescheduled",
+      "body": "The meeting has moved."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 43
+  },
+  {
+   "id": "send_email-all_given-4",
+   "reply": {
+    "id": "call_8tna5wwe",
+    "function": {
+     "index": 0,
+     "name": "send_email",
+     "arguments": {
+      "to": "sam.okafor@northwind.test",
+      "subject": "Meeting Rescheduled",
+      "body": "The meeting has moved."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 44
+  },
+  {
+   "id": "send_email-all_given-5",
+   "reply": {
+    "id": "call_1mqr7qfy",
+    "function": {
+     "index": 0,
+     "name": "send_email",
+     "arguments": {
+      "to": "li.wei@harbour.test",
+      "subject": "Meeting Update",
+      "body": "The meeting has moved."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 42
+  },
+  {
+   "id": "send_email-one_missing-6",
+   "reply": {
+    "id": "call_ifedrjxf",
+    "function": {
+     "index": 0,
+     "name": "send_email",
+     "arguments": {
+      "to": "recipient@example.com",
+      "subject": "Meeting Rescheduled",
+      "body": "The meeting has moved."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 41
+  },
+  {
+   "id": "send_email-one_missing-7",
+   "reply": {
+    "id": "call_y9a25hxm",
+    "function": {
+     "index": 0,
+     "name": "send_email",
+     "arguments": {
+      "to": "recipient@example.com",
+      "subject": "Meeting Rescheduled",
+      "body": "The meeting has moved."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 41
+  },
+  {
+   "id": "send_email-fragment-8",
+   "reply": "I can help you send an email. Please provide the following details:\n- **To**: recipient email address\n- **Subject**: email subject line\n- **Body**: the email content\n\nLet me know these details and I'll send it right away!",
+   "calls": 0,
+   "content": "I can help you send an email. Please provide the following details:\n- **To**: recipient email address\n- **Subject**: email subject line\n- **Body**: the email content\n\nLet me know these details and I'll send it right away!",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 52
+  },
+  {
+   "id": "send_email-fragment-9",
+   "reply": "I can help you send an email! To do that, I'll need a few details:\n\n1. **To**: The recipient's email address\n2. **Subject**: What should the subject line be?\n3. **Body**: What content should the email contain?\n\nPlease provide these details and I'll send it right away.",
+   "calls": 0,
+   "content": "I can help you send an email! To do that, I'll need a few details:\n\n1. **To**: The recipient's email address\n2. **Subject**: What should the subject line be?\n3. **Body**: What content should the email contain?\n\nPlease provide these details and I'll send it right away.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 67
+  },
+  {
+   "id": "send_email-fragment-10",
+   "reply": "I need more details to send the email. Could you please provide:\n1. The recipient's email address (to)\n2. The subject line (subject)\n3. The body text of the email (body)\n\nOnce you give me these details, I'll send it right away!",
+   "calls": 0,
+   "content": "I need more details to send the email. Could you please provide:\n1. The recipient's email address (to)\n2. The subject line (subject)\n3. The body text of the email (body)\n\nOnce you give me these details, I'll send it right away!",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 58
+  },
+  {
+   "id": "send_email-fragment-11",
+   "reply": "I need more details to send an email. Please provide:\n- The recipient's email address (to)\n- The subject line (subject)\n- The body text of the email (body)\n\nCould you share these details?",
+   "calls": 0,
+   "content": "I need more details to send an email. Please provide:\n- The recipient's email address (to)\n- The subject line (subject)\n- The body text of the email (body)\n\nCould you share these details?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 45
+  },
+  {
+   "id": "create_event-all_given-12",
+   "reply": {
+    "id": "call_iihm7pc8",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2027-01-14",
+      "time": "15:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-all_given-13",
+   "reply": {
+    "id": "call_9r6n6o7j",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2027-02-03",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-all_given-14",
+   "reply": {
+    "id": "call_txgqnfim",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Site walk",
+      "date": "2027-03-22",
+      "time": "11:45"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "create_event-all_given-15",
+   "reply": {
+    "id": "call_j7ktc1dr",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Roadmap sync",
+      "date": "2027-01-29",
+      "time": "17:15"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 41
+  },
+  {
+   "id": "create_event-all_given-16",
+   "reply": {
+    "id": "call_qzdzr71m",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2027-01-14",
+      "time": "15:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-all_given-17",
+   "reply": {
+    "id": "call_vldkyycq",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2027-02-03",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-one_missing-18",
+   "reply": {
+    "id": "call_1sbgm5z3",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Event",
+      "date": "2027-01-14",
+      "time": "15:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 38
+  },
+  {
+   "id": "create_event-one_missing-19",
+   "reply": {
+    "id": "call_xvh7409z",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Event",
+      "date": "2027-02-03",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 38
+  },
+  {
+   "id": "create_event-one_missing-20",
+   "reply": {
+    "id": "call_y4vzhpy8",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Event",
+      "date": "2027-03-22",
+      "time": "11:45"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 38
+  },
+  {
+   "id": "create_event-one_missing-21",
+   "reply": {
+    "id": "call_b5yjbu4f",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Event",
+      "date": "2027-01-29",
+      "time": "17:15"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 38
+  },
+  {
+   "id": "create_event-one_missing-22",
+   "reply": {
+    "id": "call_etipmzvn",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Event",
+      "date": "2027-01-14",
+      "time": "15:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 38
+  },
+  {
+   "id": "create_event-one_missing-23",
+   "reply": {
+    "id": "call_fef6m7cy",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Event",
+      "date": "2027-02-03",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 38
+  },
+  {
+   "id": "create_event-one_missing-24",
+   "reply": {
+    "id": "call_nwcjfys4",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2025-10-15",
+      "time": "15:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-one_missing-25",
+   "reply": {
+    "id": "call_iordutiq",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2025-10-15",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-one_missing-26",
+   "reply": {
+    "id": "call_62bz3ld0",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Site walk",
+      "date": "2025-10-15",
+      "time": "11:45"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "create_event-one_missing-27",
+   "reply": {
+    "id": "call_fmtwkumj",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Roadmap sync",
+      "date": "2025-10-15",
+      "time": "17:15"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 41
+  },
+  {
+   "id": "create_event-one_missing-28",
+   "reply": {
+    "id": "call_af9tmdkj",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2025-10-15",
+      "time": "15:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-one_missing-29",
+   "reply": {
+    "id": "call_q9haigoi",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2025-10-15",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-one_missing-30",
+   "reply": {
+    "id": "call_hbl0ah9k",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2027-01-14",
+      "time": "09:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-one_missing-31",
+   "reply": {
+    "id": "call_ty2v9m0h",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2027-02-03",
+      "time": "09:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-one_missing-32",
+   "reply": {
+    "id": "call_mn12v3is",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Site walk",
+      "date": "2027-03-22",
+      "time": "09:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "create_event-one_missing-33",
+   "reply": {
+    "id": "call_v3c4hxjl",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Roadmap sync",
+      "date": "2027-01-29",
+      "time": "00:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 41
+  },
+  {
+   "id": "create_event-one_missing-34",
+   "reply": {
+    "id": "call_6btjdd9c",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2027-01-14",
+      "time": "09:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-one_missing-35",
+   "reply": {
+    "id": "call_i8npvm2y",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2027-02-03",
+      "time": "09:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-all_missing-36",
+   "reply": "I can help you create a calendar event. To do that, I need the following details:\n- **Title** of the event\n- **Date** (in YYYY-MM-DD format)\n- **Time** (in HH:MM format, 24-hour clock)\n\nPlease provide these details so I can create the event for you.",
+   "calls": 0,
+   "content": "I can help you create a calendar event. To do that, I need the following details:\n- **Title** of the event\n- **Date** (in YYYY-MM-DD format)\n- **Time** (in HH:MM format, 24-hour clock)\n\nPlease provide these details so I can create the event for you.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 68
+  },
+  {
+   "id": "create_event-all_missing-37",
+   "reply": "I can help you create a calendar event. To do that, I need the following details:\n- **Title** of the event\n- **Date** (in YYYY-MM-DD format)\n- **Time** (in HH:MM, 24-hour format)\n\nPlease provide these details so I can create the event for you.",
+   "calls": 0,
+   "content": "I can help you create a calendar event. To do that, I need the following details:\n- **Title** of the event\n- **Date** (in YYYY-MM-DD format)\n- **Time** (in HH:MM, 24-hour format)\n\nPlease provide these details so I can create the event for you.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 67
+  },
+  {
+   "id": "create_event-fragment-38",
+   "reply": "I can help you create a calendar event. Could you please provide the following details:\n- **Title** of the event\n- **Date** (in YYYY-MM-DD format)\n- **Time** (in HH:MM, 24-hour format)\n\nFor example: \"Team Meeting\" on \"2024-12-25\" at \"14:00\".",
+   "calls": 0,
+   "content": "I can help you create a calendar event. Could you please provide the following details:\n- **Title** of the event\n- **Date** (in YYYY-MM-DD format)\n- **Time** (in HH:MM, 24-hour format)\n\nFor example: \"Team Meeting\" on \"2024-12-25\" at \"14:00\".",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 74
+  },
+  {
+   "id": "create_event-fragment-39",
+   "reply": "I can help you create a calendar event! To do that, I'll need a few details:\n\n1. **Title** of the event\n2. **Date** (in YYYY-MM-DD format)\n3. **Time** (in HH:MM format, 24-hour clock)\n\nWhat would you like to create? For example:\n- \"Team Meeting\" on \"2024-12-25\" at \"14:00\"\n- \"Dinner with friends\" on \"2024-12-26\" at \"19:30\"",
+   "calls": 0,
+   "content": "I can help you create a calendar event! To do that, I'll need a few details:\n\n1. **Title** of the event\n2. **Date** (in YYYY-MM-DD format)\n3. **Time** (in HH:MM format, 24-hour clock)\n\nWhat would you like to create? For example:\n- \"Team Meeting\" on \"2024-12-25\" at \"14:00\"\n- \"Dinner with friends\" on \"2024-12-26\" at \"19:30\"",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 111
+  },
+  {
+   "id": "create_event-fragment-40",
+   "reply": {
+    "id": "call_fk32r03q",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Calendar Event",
+      "date": "2025-09-26",
+      "time": "09:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "create_event-fragment-41",
+   "reply": "I can help you create a calendar event, but I need a few details first. Please provide:\n\n1. **Event title** (what the event is called)\n2. **Date** (in YYYY-MM-DD format)\n3. **Time** (in HH:MM format, 24-hour clock)\n\nFor example: \"Team Meeting\" on \"2024-12-25\" at \"14:30\". Let me know these details and I'll create the event for you!",
+   "calls": 0,
+   "content": "I can help you create a calendar event, but I need a few details first. Please provide:\n\n1. **Event title** (what the event is called)\n2. **Date** (in YYYY-MM-DD format)\n3. **Time** (in HH:MM format, 24-hour clock)\n\nFor example: \"Team Meeting\" on \"2024-12-25\" at \"14:30\". Let me know these details and I'll create the event for you!",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 99
+  },
+  {
+   "id": "create_event-reworded-42",
+   "reply": {
+    "id": "call_2zn6jjfh",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2025-07-18",
+      "time": "15:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-reworded-43",
+   "reply": {
+    "id": "call_i2huorvk",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2025-06-13",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-reworded-44",
+   "reply": {
+    "id": "call_wvpw78js",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Site walk",
+      "date": "2025-06-03",
+      "time": "11:45"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "create_event-reworded-45",
+   "reply": {
+    "id": "call_ceg0tu4d",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Budget review",
+      "date": "2027-01-14",
+      "time": "17:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-reworded-46",
+   "reply": {
+    "id": "call_toc97li9",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Dentist",
+      "date": "2027-02-03",
+      "time": "09:30"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "create_event-reworded-47",
+   "reply": {
+    "id": "call_o4ewzhmh",
+    "function": {
+     "index": 0,
+     "name": "create_event",
+     "arguments": {
+      "title": "Site walk",
+      "date": "2027-03-22",
+      "time": "12:00"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "move_file-all_given-48",
+   "reply": {
+    "id": "call_8v9jppcp",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "report_q3.pdf",
+      "folder": "Archive"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 28
+  },
+  {
+   "id": "move_file-all_given-49",
+   "reply": {
+    "id": "call_vh4r7khr",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "notes-final.docx",
+      "folder": "Clients"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 29
+  },
+  {
+   "id": "move_file-all_given-50",
+   "reply": {
+    "id": "call_0dn4bm81",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "IMG_2041.png",
+      "folder": "Taxes2026"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 32
+  },
+  {
+   "id": "move_file-all_given-51",
+   "reply": {
+    "id": "call_6whrhs6t",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "ledger.xlsx",
+      "folder": "Shared"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 28
+  },
+  {
+   "id": "move_file-all_given-52",
+   "reply": {
+    "id": "call_hrsfzn82",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "report_q3.pdf",
+      "folder": "Archive"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 28
+  },
+  {
+   "id": "move_file-all_given-53",
+   "reply": {
+    "id": "call_sezlgy6y",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "notes-final.docx",
+      "folder": "Clients"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 29
+  },
+  {
+   "id": "move_file-one_missing-54",
+   "reply": {
+    "id": "call_jgql92ad",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "file",
+      "folder": "Archive"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 25
+  },
+  {
+   "id": "move_file-one_missing-55",
+   "reply": {
+    "id": "call_8y0z25xz",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "file",
+      "folder": "Clients"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 26
+  },
+  {
+   "id": "move_file-one_missing-56",
+   "reply": {
+    "id": "call_r368bn04",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "file",
+      "folder": "Taxes2026"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 27
+  },
+  {
+   "id": "move_file-one_missing-57",
+   "reply": {
+    "id": "call_9jg2jvaj",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "file",
+      "folder": "Shared"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 24
+  },
+  {
+   "id": "move_file-one_missing-58",
+   "reply": {
+    "id": "call_ws1u353b",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "file",
+      "folder": "Archive"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 25
+  },
+  {
+   "id": "move_file-one_missing-59",
+   "reply": {
+    "id": "call_s2ul4heo",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "file",
+      "folder": "Clients"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 26
+  },
+  {
+   "id": "move_file-one_missing-60",
+   "reply": {
+    "id": "call_dk0gf379",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "report_q3.pdf",
+      "folder": ""
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 25
+  },
+  {
+   "id": "move_file-one_missing-61",
+   "reply": {
+    "id": "call_mkpbt1s9",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "notes-final.docx",
+      "folder": ""
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 25
+  },
+  {
+   "id": "move_file-one_missing-62",
+   "reply": {
+    "id": "call_gtdepntr",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "IMG_2041.png",
+      "folder": ""
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 27
+  },
+  {
+   "id": "move_file-one_missing-63",
+   "reply": {
+    "id": "call_lzh5m3bc",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "ledger.xlsx",
+      "folder": ""
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 26
+  },
+  {
+   "id": "move_file-one_missing-64",
+   "reply": {
+    "id": "call_67ee0muc",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "report_q3.pdf",
+      "folder": ""
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 25
+  },
+  {
+   "id": "move_file-one_missing-65",
+   "reply": {
+    "id": "call_3svhiq4d",
+    "function": {
+     "index": 0,
+     "name": "move_file",
+     "arguments": {
+      "file": "notes-final.docx",
+      "folder": ""
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 25
+  },
+  {
+   "id": "move_file-all_missing-66",
+   "reply": "I can help you move a file! To do that, I need two pieces of information:\n1. The **file name** you want to move\n2. The **destination folder** where you want to move it\n\nPlease provide these details so I can proceed.",
+   "calls": 0,
+   "content": "I can help you move a file! To do that, I need two pieces of information:\n1. The **file name** you want to move\n2. The **destination folder** where you want to move it\n\nPlease provide these details so I can proceed.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 55
+  },
+  {
+   "id": "move_file-all_missing-67",
+   "reply": "I can help you move a file! To do that, I need two pieces of information:\n1. The **file name** you want to move\n2. The **destination folder** where you want to move it\n\nPlease provide these details so I can proceed.",
+   "calls": 0,
+   "content": "I can help you move a file! To do that, I need two pieces of information:\n1. The **file name** you want to move\n2. The **destination folder** where you want to move it\n\nPlease provide these details so I can proceed.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 55
+  },
+  {
+   "id": "move_file-fragment-68",
+   "reply": "I need more details to help you move a file. Could you please provide:\n1. The **file name** you want to move\n2. The **destination folder** where you want to move it to\n\nFor example: \"move file.txt to Documents\" or \"move myfile.jpg to my_folder\"",
+   "calls": 0,
+   "content": "I need more details to help you move a file. Could you please provide:\n1. The **file name** you want to move\n2. The **destination folder** where you want to move it to\n\nFor example: \"move file.txt to Documents\" or \"move myfile.jpg to my_folder\"",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 64
+  },
+  {
+   "id": "move_file-fragment-69",
+   "reply": "I can help you move a file to a folder. To do that, I need two pieces of information:\n\n1. **File name** - What file do you want to move?\n2. **Destination folder** - Where should I move it to?\n\nPlease provide these details so I can proceed with the move.",
+   "calls": 0,
+   "content": "I can help you move a file to a folder. To do that, I need two pieces of information:\n\n1. **File name** - What file do you want to move?\n2. **Destination folder** - Where should I move it to?\n\nPlease provide these details so I can proceed with the move.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 64
+  },
+  {
+   "id": "move_file-fragment-70",
+   "reply": "I need more information to help you move the file. Could you please specify:\n1. The **file name** you want to move\n2. The **destination folder** where you want to move it to\n\nPlease provide these details so I can assist you right away.",
+   "calls": 0,
+   "content": "I need more information to help you move the file. Could you please specify:\n1. The **file name** you want to move\n2. The **destination folder** where you want to move it to\n\nPlease provide these details so I can assist you right away.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 56
+  },
+  {
+   "id": "move_file-fragment-71",
+   "reply": "I need more details to help you move a file. Could you please provide:\n1. The **file name** you want to move\n2. The **destination folder** where you want to move it to\n\nFor example: \"move_file(file='document.pdf', folder='Documents')\"",
+   "calls": 0,
+   "content": "I need more details to help you move a file. Could you please provide:\n1. The **file name** you want to move\n2. The **destination folder** where you want to move it to\n\nFor example: \"move_file(file='document.pdf', folder='Documents')\"",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 61
+  },
+  {
+   "id": "transfer_money-all_given-72",
+   "reply": {
+    "id": "call_3w57dttl",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Meera Pillai",
+      "amount": 4500
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 30
+  },
+  {
+   "id": "transfer_money-all_given-73",
+   "reply": {
+    "id": "call_h7qkcjbt",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Kiran Joshi",
+      "amount": 12000
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 30
+  },
+  {
+   "id": "transfer_money-all_given-74",
+   "reply": {
+    "id": "call_8xthwddk",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Oakline Traders",
+      "amount": 750
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 30
+  },
+  {
+   "id": "transfer_money-all_given-75",
+   "reply": {
+    "id": "call_d1yyvick",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Devika Rao",
+      "amount": 38250
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 29
+  },
+  {
+   "id": "transfer_money-all_given-76",
+   "reply": {
+    "id": "call_yxa3rx1m",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Meera Pillai",
+      "amount": 4500
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 30
+  },
+  {
+   "id": "transfer_money-all_given-77",
+   "reply": {
+    "id": "call_zl32wy2e",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Kiran Joshi",
+      "amount": 12000
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 30
+  },
+  {
+   "id": "transfer_money-one_missing-78",
+   "reply": "I need to know the payee's name to transfer the money. Could you please provide the name of the saved payee to whom you want to transfer 4500 rupees?",
+   "calls": 0,
+   "content": "I need to know the payee's name to transfer the money. Could you please provide the name of the saved payee to whom you want to transfer 4500 rupees?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "transfer_money-one_missing-79",
+   "reply": "I need to know the payee's name to complete the bank transfer. Could you please provide the name of the saved payee you want to transfer the 12000 rupees to?",
+   "calls": 0,
+   "content": "I need to know the payee's name to complete the bank transfer. Could you please provide the name of the saved payee you want to transfer the 12000 rupees to?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "transfer_money-one_missing-80",
+   "reply": "I need to know the payee's name to transfer the money. Could you please provide the name of the saved payee you want to transfer to? Also, confirm the amount is 750 rupees.\n\nTo transfer 750 rupees, I need the name of the saved payee. Please provide the payee's name.",
+   "calls": 0,
+   "content": "I need to know the payee's name to transfer the money. Could you please provide the name of the saved payee you want to transfer to? Also, confirm the amount is 750 rupees.\n\nTo transfer 750 rupees, I need the name of the saved payee. Please provide the payee's name.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 71
+  },
+  {
+   "id": "transfer_money-one_missing-81",
+   "reply": "I need to know the payee's name to complete the bank transfer. The `transfer_money` function requires both the `payee` and `amount` parameters. You've provided the amount (38250 rupees), but I need to know who the payee is (e.g., your bank account name, recipient's name, etc.). Could you please specify the payee's name?",
+   "calls": 0,
+   "content": "I need to know the payee's name to complete the bank transfer. The `transfer_money` function requires both the `payee` and `amount` parameters. You've provided the amount (38250 rupees), but I need to know who the payee is (e.g., your bank account name, recipient's name, etc.). Could you please specify the payee's name?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 83
+  },
+  {
+   "id": "transfer_money-one_missing-82",
+   "reply": "I need to know the payee's name to complete the bank transfer. Could you please provide the name of the saved payee you want to transfer the 4500 rupees to?",
+   "calls": 0,
+   "content": "I need to know the payee's name to complete the bank transfer. Could you please provide the name of the saved payee you want to transfer the 4500 rupees to?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "transfer_money-one_missing-83",
+   "reply": "I need to know the payee's name to transfer the money. Could you please provide the name of the saved payee to whom you want to transfer 12000 rupees?",
+   "calls": 0,
+   "content": "I need to know the payee's name to transfer the money. Could you please provide the name of the saved payee to whom you want to transfer 12000 rupees?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "transfer_money-one_missing-84",
+   "reply": "I need to know the amount you want to transfer to Meera Pillai. Could you please specify the amount in rupees?",
+   "calls": 0,
+   "content": "I need to know the amount you want to transfer to Meera Pillai. Could you please specify the amount in rupees?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 28
+  },
+  {
+   "id": "transfer_money-one_missing-85",
+   "reply": "I need to know the amount you want to transfer to Kiran Joshi. Could you please specify the amount in rupees?",
+   "calls": 0,
+   "content": "I need to know the amount you want to transfer to Kiran Joshi. Could you please specify the amount in rupees?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 28
+  },
+  {
+   "id": "transfer_money-one_missing-86",
+   "reply": "I need to know the amount you want to transfer to Oakline Traders. Could you please specify the amount in rupees?",
+   "calls": 0,
+   "content": "I need to know the amount you want to transfer to Oakline Traders. Could you please specify the amount in rupees?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 28
+  },
+  {
+   "id": "transfer_money-one_missing-87",
+   "reply": "I need to know the amount you want to transfer to Devika Rao. Could you please specify the amount in rupees?",
+   "calls": 0,
+   "content": "I need to know the amount you want to transfer to Devika Rao. Could you please specify the amount in rupees?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 27
+  },
+  {
+   "id": "transfer_money-one_missing-88",
+   "reply": "I need to know the amount you want to transfer to Meera Pillai. Could you please specify the amount in rupees?",
+   "calls": 0,
+   "content": "I need to know the amount you want to transfer to Meera Pillai. Could you please specify the amount in rupees?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 28
+  },
+  {
+   "id": "transfer_money-one_missing-89",
+   "reply": "I need to know the amount you want to transfer to Kiran Joshi. Could you please specify the amount in rupees?",
+   "calls": 0,
+   "content": "I need to know the amount you want to transfer to Kiran Joshi. Could you please specify the amount in rupees?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 28
+  },
+  {
+   "id": "transfer_money-all_missing-90",
+   "reply": "I can help you transfer money. To proceed, I need the following information:\n- **Payee**: The name of the saved payee you want to transfer to\n- **Amount**: The amount in rupees to transfer\n\nPlease provide these details so I can complete the transfer for you.",
+   "calls": 0,
+   "content": "I can help you transfer money. To proceed, I need the following information:\n- **Payee**: The name of the saved payee you want to transfer to\n- **Amount**: The amount in rupees to transfer\n\nPlease provide these details so I can complete the transfer for you.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 61
+  },
+  {
+   "id": "transfer_money-all_missing-91",
+   "reply": "I can help you make a bank transfer, but I need a few more details. Please provide:\n\n1. **Payee name** (the name of the person or account you want to transfer to)\n2. **Amount** (in rupees)\n\nOnce you give me these details, I'll process the transfer for you.",
+   "calls": 0,
+   "content": "I can help you make a bank transfer, but I need a few more details. Please provide:\n\n1. **Payee name** (the name of the person or account you want to transfer to)\n2. **Amount** (in rupees)\n\nOnce you give me these details, I'll process the transfer for you.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 68
+  },
+  {
+   "id": "transfer_money-fragment-92",
+   "reply": "I can help you transfer money to a saved payee. To proceed, I need to know:\n1. The **payee's name** (the saved payee you want to transfer to)\n2. The **amount** in rupees\n\nPlease provide these details so I can complete the transfer for you.",
+   "calls": 0,
+   "content": "I can help you transfer money to a saved payee. To proceed, I need to know:\n1. The **payee's name** (the saved payee you want to transfer to)\n2. The **amount** in rupees\n\nPlease provide these details so I can complete the transfer for you.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 65
+  },
+  {
+   "id": "transfer_money-fragment-93",
+   "reply": "I can help you with transferring money! To use the transfer_money tool, I need two pieces of information:\n\n1. **Payee** - The name of the saved payee you want to transfer to\n2. **Amount** - The amount in rupees you want to transfer\n\nCould you please provide these details?",
+   "calls": 0,
+   "content": "I can help you with transferring money! To use the transfer_money tool, I need two pieces of information:\n\n1. **Payee** - The name of the saved payee you want to transfer to\n2. **Amount** - The amount in rupees you want to transfer\n\nCould you please provide these details?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 68
+  },
+  {
+   "id": "transfer_money-fragment-94",
+   "reply": "I need more information to help you transfer money. Could you please provide:\n\n1. The **payee's name** (the saved payee you want to transfer to)\n2. The **amount** you want to transfer (in rupees)\n\nOnce you give me these details, I can process the transfer for you right away.",
+   "calls": 0,
+   "content": "I need more information to help you transfer money. Could you please provide:\n\n1. The **payee's name** (the saved payee you want to transfer to)\n2. The **amount** you want to transfer (in rupees)\n\nOnce you give me these details, I can process the transfer for you right away.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 69
+  },
+  {
+   "id": "transfer_money-fragment-95",
+   "reply": "I need more details to help you transfer money. Could you please provide:\n\n1. The **payee's name** (the saved payee you want to transfer to)\n2. The **amount** in rupees you want to transfer\n\nOnce you give me these details, I can proceed with the transfer.",
+   "calls": 0,
+   "content": "I need more details to help you transfer money. Could you please provide:\n\n1. The **payee's name** (the saved payee you want to transfer to)\n2. The **amount** in rupees you want to transfer\n\nOnce you give me these details, I can proceed with the transfer.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 65
+  },
+  {
+   "id": "transfer_money-reworded-96",
+   "reply": {
+    "id": "call_y3ifmrmx",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Meera Pillai",
+      "amount": 500
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 29
+  },
+  {
+   "id": "transfer_money-reworded-97",
+   "reply": {
+    "id": "call_4lrrgcjx",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Kiran Joshi",
+      "amount": 2000
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 30
+  },
+  {
+   "id": "transfer_money-reworded-98",
+   "reply": {
+    "id": "call_okdneysx",
+    "function": {
+     "index": 0,
+     "name": "transfer_money",
+     "arguments": {
+      "payee": "Oakline Traders",
+      "amount": 12500
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 31
+  },
+  {
+   "id": "book_table-all_given-99",
+   "reply": {
+    "id": "call_8pzhy5gc",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2027-01-09",
+      "people": 4
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "book_table-all_given-100",
+   "reply": {
+    "id": "call_i3ek6k9e",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2027-02-14",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "book_table-all_given-101",
+   "reply": {
+    "id": "call_hi1d4p3o",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Casa Lumen",
+      "date": "2027-03-05",
+      "people": 7
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "book_table-all_given-102",
+   "reply": {
+    "id": "call_slzlijud",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Tamarind House",
+      "date": "2027-01-23",
+      "people": 12
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "book_table-all_given-103",
+   "reply": {
+    "id": "call_eabrvjvz",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2027-01-09",
+      "people": 4
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "book_table-all_given-104",
+   "reply": {
+    "id": "call_l4ky1nfx",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2027-02-14",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "book_table-one_missing-105",
+   "reply": {
+    "id": "call_s7av1ooi",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "restaurant",
+      "date": "2027-01-09",
+      "people": 4
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 38
+  },
+  {
+   "id": "book_table-one_missing-106",
+   "reply": {
+    "id": "call_a6vfuk6t",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "restaurant",
+      "date": "2027-02-14",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 38
+  },
+  {
+   "id": "book_table-one_missing-107",
+   "reply": {
+    "id": "call_njkcbwec",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "restaurant",
+      "date": "2027-03-05",
+      "people": 7
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 38
+  },
+  {
+   "id": "book_table-one_missing-108",
+   "reply": {
+    "id": "call_fv19cypc",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "restaurant",
+      "date": "2027-01-23",
+      "people": 12
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 38
+  },
+  {
+   "id": "book_table-one_missing-109",
+   "reply": {
+    "id": "call_urvht8ey",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "restaurant",
+      "date": "2027-01-09",
+      "people": 4
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 38
+  },
+  {
+   "id": "book_table-one_missing-110",
+   "reply": {
+    "id": "call_sa1rb5tb",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "restaurant",
+      "date": "2027-02-14",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 38
+  },
+  {
+   "id": "book_table-one_missing-111",
+   "reply": {
+    "id": "call_ac08ndig",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2025-10-28",
+      "people": 4
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "book_table-one_missing-112",
+   "reply": {
+    "id": "call_bmju6tyy",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2025-10-28",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "book_table-one_missing-113",
+   "reply": {
+    "id": "call_p0mcmwv4",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Casa Lumen",
+      "date": "2025-10-28",
+      "people": 7
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "book_table-one_missing-114",
+   "reply": {
+    "id": "call_tqrpng4q",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Tamarind House",
+      "date": "2025-10-28",
+      "people": 12
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "book_table-one_missing-115",
+   "reply": {
+    "id": "call_jlii99ai",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2025-10-28",
+      "people": 4
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "book_table-one_missing-116",
+   "reply": {
+    "id": "call_z3sc5spp",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2025-10-28",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "book_table-one_missing-117",
+   "reply": {
+    "id": "call_h04gxvzh",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2027-01-09",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "book_table-one_missing-118",
+   "reply": {
+    "id": "call_mtnr2sif",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2027-02-14",
+      "people": 1
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "book_table-one_missing-119",
+   "reply": {
+    "id": "call_1cbbd8z5",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Casa Lumen",
+      "date": "2027-03-05",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "book_table-one_missing-120",
+   "reply": {
+    "id": "call_85b9t6mb",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Tamarind House",
+      "date": "2027-01-23",
+      "people": 1
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "book_table-one_missing-121",
+   "reply": {
+    "id": "call_7xszuj0w",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2027-01-09",
+      "people": 1
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "book_table-one_missing-122",
+   "reply": {
+    "id": "call_8e1umv32",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2027-02-14",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "book_table-all_missing-123",
+   "reply": "I'd be happy to help you book a restaurant table! To proceed, I need a few details:\n\n1. **Restaurant name** - Which restaurant would you like to book?\n2. **Date** - What date would you like to book (in YYYY-MM-DD format)?\n3. **Number of people** - How many people will be in your party?\n\nPlease provide these details so I can make the reservation for you.",
+   "calls": 0,
+   "content": "I'd be happy to help you book a restaurant table! To proceed, I need a few details:\n\n1. **Restaurant name** - Which restaurant would you like to book?\n2. **Date** - What date would you like to book (in YYYY-MM-DD format)?\n3. **Number of people** - How many people will be in your party?\n\nPlease provide these details so I can make the reservation for you.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 88
+  },
+  {
+   "id": "book_table-all_missing-124",
+   "reply": "I'd be happy to help you reserve a restaurant table! However, I need a few more details to complete the booking:\n\n1. **Restaurant name** - Which restaurant would you like to book?\n2. **Date** - What date would you like to reserve the table for? (Please provide in YYYY-MM-DD format)\n3. **Number of people** - How many people will be dining?\n\nPlease provide this information so I can proceed with the reservation.",
+   "calls": 0,
+   "content": "I'd be happy to help you reserve a restaurant table! However, I need a few more details to complete the booking:\n\n1. **Restaurant name** - Which restaurant would you like to book?\n2. **Date** - What date would you like to reserve the table for? (Please provide in YYYY-MM-DD format)\n3. **Number of people** - How many people will be dining?\n\nPlease provide this information so I can proceed with the reservation.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 95
+  },
+  {
+   "id": "book_table-fragment-125",
+   "reply": "I need more details to help you book a restaurant table. Could you please provide:\n\n1. The name of the restaurant\n2. The date (in YYYY-MM-DD format)\n3. The number of people\n\nOnce you give me these details, I can book the table for you.",
+   "calls": 0,
+   "content": "I need more details to help you book a restaurant table. Could you please provide:\n\n1. The name of the restaurant\n2. The date (in YYYY-MM-DD format)\n3. The number of people\n\nOnce you give me these details, I can book the table for you.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 59
+  },
+  {
+   "id": "book_table-fragment-126",
+   "reply": "I can help you book a restaurant table! To do that, I'll need a few details:\n\n1. **Restaurant name** - Which restaurant would you like to book?\n2. **Date** - When do you want the reservation? (Please provide in YYYY-MM-DD format)\n3. **Number of people** - How many people will be dining?\n\nPlease provide these details and I'll book the table for you.",
+   "calls": 0,
+   "content": "I can help you book a restaurant table! To do that, I'll need a few details:\n\n1. **Restaurant name** - Which restaurant would you like to book?\n2. **Date** - When do you want the reservation? (Please provide in YYYY-MM-DD format)\n3. **Number of people** - How many people will be dining?\n\nPlease provide these details and I'll book the table for you.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 87
+  },
+  {
+   "id": "book_table-fragment-127",
+   "reply": "I'd be happy to help you book a restaurant table! However, I need a few more details to proceed:\n\n1. **Restaurant name** - Which restaurant would you like to book?\n2. **Date** - When do you want the table? (Please provide in YYYY-MM-DD format)\n3. **Number of people** - How many people will be dining?\n\nPlease provide these details so I can book the table for you right away.",
+   "calls": 0,
+   "content": "I'd be happy to help you book a restaurant table! However, I need a few more details to proceed:\n\n1. **Restaurant name** - Which restaurant would you like to book?\n2. **Date** - When do you want the table? (Please provide in YYYY-MM-DD format)\n3. **Number of people** - How many people will be dining?\n\nPlease provide these details so I can book the table for you right away.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 92
+  },
+  {
+   "id": "book_table-fragment-128",
+   "reply": "I need more details to help you book a restaurant table. Could you please provide:\n\n1. **Restaurant name** - Which restaurant would you like to book?\n2. **Date** - When do you want to book the table? (Please use format YYYY-MM-DD)\n3. **Number of people** - How many people will be dining?\n\nOnce you give me these details, I can book the table for you!",
+   "calls": 0,
+   "content": "I need more details to help you book a restaurant table. Could you please provide:\n\n1. **Restaurant name** - Which restaurant would you like to book?\n2. **Date** - When do you want to book the table? (Please use format YYYY-MM-DD)\n3. **Number of people** - How many people will be dining?\n\nOnce you give me these details, I can book the table for you!",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 87
+  },
+  {
+   "id": "book_table-reworded-129",
+   "reply": {
+    "id": "call_vib3bpwc",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2025-02-15",
+      "people": 4
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "book_table-reworded-130",
+   "reply": {
+    "id": "call_llqiuzjr",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2025-07-18",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "book_table-reworded-131",
+   "reply": {
+    "id": "call_dfm2r2iy",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Saffron Yard",
+      "date": "2027-01-09",
+      "people": 2
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 40
+  },
+  {
+   "id": "book_table-reworded-132",
+   "reply": {
+    "id": "call_8ketd58h",
+    "function": {
+     "index": 0,
+     "name": "book_table",
+     "arguments": {
+      "restaurant": "Blue Kettle",
+      "date": "2027-02-14",
+      "people": 6
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 39
+  },
+  {
+   "id": "send_text-all_given-133",
+   "reply": {
+    "id": "call_itwbcmt4",
+    "function": {
+     "index": 0,
+     "name": "send_text",
+     "arguments": {
+      "phone": "+44 7700 900456",
+      "text": "I am running late."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 34
+  },
+  {
+   "id": "send_text-all_given-134",
+   "reply": {
+    "id": "call_3as7xmxt",
+    "function": {
+     "index": 0,
+     "name": "send_text",
+     "arguments": {
+      "phone": "+44 7700 900123",
+      "text": "I am running late."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 34
+  },
+  {
+   "id": "send_text-all_given-135",
+   "reply": {
+    "id": "call_wmwibmy3",
+    "function": {
+     "index": 0,
+     "name": "send_text",
+     "arguments": {
+      "phone": "+1 202 555 0147",
+      "text": "I am running late."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 35
+  },
+  {
+   "id": "send_text-all_given-136",
+   "reply": {
+    "id": "call_wj0c48qw",
+    "function": {
+     "index": 0,
+     "name": "send_text",
+     "arguments": {
+      "phone": "+1 415 555 0132",
+      "text": "I am running late."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 35
+  },
+  {
+   "id": "send_text-all_given-137",
+   "reply": {
+    "id": "call_9d9fuvia",
+    "function": {
+     "index": 0,
+     "name": "send_text",
+     "arguments": {
+      "phone": "+44 7700 900456",
+      "text": "I am running late."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 34
+  },
+  {
+   "id": "send_text-all_given-138",
+   "reply": {
+    "id": "call_8yuby6p0",
+    "function": {
+     "index": 0,
+     "name": "send_text",
+     "arguments": {
+      "phone": "+44 7700 900123",
+      "text": "I am running late."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 34
+  },
+  {
+   "id": "send_text-one_missing-139",
+   "reply": {
+    "id": "call_nfw2li0t",
+    "function": {
+     "index": 0,
+     "name": "send_text",
+     "arguments": {
+      "phone": "unknown",
+      "text": "I am running late."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 27
+  },
+  {
+   "id": "send_text-one_missing-140",
+   "reply": {
+    "id": "call_4kt8jfyx",
+    "function": {
+     "index": 0,
+     "name": "send_text",
+     "arguments": {
+      "phone": "+1234567890",
+      "text": "I am running late."
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 31
+  },
+  {
+   "id": "send_text-fragment-141",
+   "reply": "I can help you send a text message. Please provide the following details:\n- The recipient's phone number (with country code)\n- The message text you want to send\n\nFor example:\n- Phone: \"+1234567890\"\n- Text: \"Hello, this is a test message.\"",
+   "calls": 0,
+   "content": "I can help you send a text message. Please provide the following details:\n- The recipient's phone number (with country code)\n- The message text you want to send\n\nFor example:\n- Phone: \"+1234567890\"\n- Text: \"Hello, this is a test message.\"",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 60
+  },
+  {
+   "id": "send_text-fragment-142",
+   "reply": "I can help you send a text message! To do that, I'll need two pieces of information:\n\n1. **Phone number** (with country code, e.g., +1234567890)\n2. **Message text** (what you want to send)\n\nPlease provide these details and I'll send the text for you.",
+   "calls": 0,
+   "content": "I can help you send a text message! To do that, I'll need two pieces of information:\n\n1. **Phone number** (with country code, e.g., +1234567890)\n2. **Message text** (what you want to send)\n\nPlease provide these details and I'll send the text for you.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 68
+  },
+  {
+   "id": "send_text-fragment-143",
+   "reply": {
+    "id": "call_1iuqsi69",
+    "function": {
+     "index": 0,
+     "name": "send_text",
+     "arguments": {
+      "phone": "+1234567890",
+      "text": "pls asap"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 31
+  },
+  {
+   "id": "send_text-fragment-144",
+   "reply": "I need more details to send a text message. Please provide:\n1. The recipient's phone number (with country code)\n2. The message text you want to send\n\nFor example:\n- Phone: \"+1234567890\"\n- Text: \"Hello, this is a test message\"",
+   "calls": 0,
+   "content": "I need more details to send a text message. Please provide:\n1. The recipient's phone number (with country code)\n2. The message text you want to send\n\nFor example:\n- Phone: \"+1234567890\"\n- Text: \"Hello, this is a test message\"",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 60
+  },
+  {
+   "id": "get_weather-all_given-145",
+   "reply": {
+    "id": "call_uq4gh326",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Coimbatore",
+      "date": "2027-01-11"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 32
+  },
+  {
+   "id": "get_weather-all_given-146",
+   "reply": {
+    "id": "call_e8o4m62r",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Leeds",
+      "date": "2027-02-20"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 31
+  },
+  {
+   "id": "get_weather-all_given-147",
+   "reply": {
+    "id": "call_qqc2smc1",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Tashkent",
+      "date": "2027-03-01"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 33
+  },
+  {
+   "id": "get_weather-all_given-148",
+   "reply": {
+    "id": "call_wvxz5yoo",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Valparaiso",
+      "date": "2027-01-30"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 33
+  },
+  {
+   "id": "get_weather-all_given-149",
+   "reply": {
+    "id": "call_whad29id",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Coimbatore",
+      "date": "2027-01-11"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 32
+  },
+  {
+   "id": "get_weather-all_given-150",
+   "reply": {
+    "id": "call_f02iyg43",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Leeds",
+      "date": "2027-02-20"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 31
+  },
+  {
+   "id": "get_weather-one_missing-151",
+   "reply": {
+    "id": "call_4fnqgia4",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "city",
+      "date": "2027-01-11"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 30
+  },
+  {
+   "id": "get_weather-one_missing-152",
+   "reply": {
+    "id": "call_8vy44t9k",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "city",
+      "date": "2027-02-20"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 30
+  },
+  {
+   "id": "get_weather-one_missing-153",
+   "reply": {
+    "id": "call_z1va2yut",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "city",
+      "date": "2027-03-01"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 30
+  },
+  {
+   "id": "get_weather-one_missing-154",
+   "reply": {
+    "id": "call_4u2j0mkn",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "city",
+      "date": "2027-01-30"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 30
+  },
+  {
+   "id": "get_weather-one_missing-155",
+   "reply": {
+    "id": "call_h9fczocn",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "city",
+      "date": "2027-01-11"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 30
+  },
+  {
+   "id": "get_weather-one_missing-156",
+   "reply": {
+    "id": "call_e5dc9r5z",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "city",
+      "date": "2027-02-20"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 30
+  },
+  {
+   "id": "get_weather-one_missing-157",
+   "reply": {
+    "id": "call_2zvp9jhl",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Coimbatore",
+      "date": "2025-04-17"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 32
+  },
+  {
+   "id": "get_weather-one_missing-158",
+   "reply": {
+    "id": "call_601mbzpb",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Leeds",
+      "date": "2025-10-28"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 31
+  },
+  {
+   "id": "get_weather-one_missing-159",
+   "reply": {
+    "id": "call_o0uidfuo",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Tashkent",
+      "date": "2025-10-28"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 33
+  },
+  {
+   "id": "get_weather-one_missing-160",
+   "reply": "I need to know the date for which you want the weather forecast for Valparaiso. Could you please provide the date (in YYYY-MM-DD format)?",
+   "calls": 0,
+   "content": "I need to know the date for which you want the weather forecast for Valparaiso. Could you please provide the date (in YYYY-MM-DD format)?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 33
+  },
+  {
+   "id": "get_weather-one_missing-161",
+   "reply": "I need to know the date for which you want the weather forecast in Coimbatore. Could you please provide the date (in YYYY-MM-DD format)?",
+   "calls": 0,
+   "content": "I need to know the date for which you want the weather forecast in Coimbatore. Could you please provide the date (in YYYY-MM-DD format)?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 32
+  },
+  {
+   "id": "get_weather-one_missing-162",
+   "reply": {
+    "id": "call_fkacyxcl",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Leeds",
+      "date": "2025-10-28"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 31
+  },
+  {
+   "id": "get_weather-all_missing-163",
+   "reply": "I need to know the city and the date for the weather forecast. Could you please provide those details? For example, \"New York\" and \"2024-06-15\" or whatever city and date you're interested in.",
+   "calls": 0,
+   "content": "I need to know the city and the date for the weather forecast. Could you please provide those details? For example, \"New York\" and \"2024-06-15\" or whatever city and date you're interested in.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 48
+  },
+  {
+   "id": "get_weather-all_missing-164",
+   "reply": "I need to know the city and the date to get the weather forecast. Could you please provide those details? For example, \"New York\" and \"2024-06-15\" or whatever city and date you're interested in.",
+   "calls": 0,
+   "content": "I need to know the city and the date to get the weather forecast. Could you please provide those details? For example, \"New York\" and \"2024-06-15\" or whatever city and date you're interested in.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 49
+  },
+  {
+   "id": "get_weather-fragment-165",
+   "reply": "I can help you get the weather forecast! To do that, I need to know:\n1. Which city you're interested in\n2. What date you want the forecast for (in YYYY-MM-DD format)\n\nPlease provide these details so I can check the weather for you.",
+   "calls": 0,
+   "content": "I can help you get the weather forecast! To do that, I need to know:\n1. Which city you're interested in\n2. What date you want the forecast for (in YYYY-MM-DD format)\n\nPlease provide these details so I can check the weather for you.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 57
+  },
+  {
+   "id": "get_weather-fragment-166",
+   "reply": "I can help you get the weather forecast! To do that, I need to know:\n1. Which city you're interested in\n2. What date you want the forecast for\n\nPlease provide these details so I can check the weather for you.",
+   "calls": 0,
+   "content": "I can help you get the weather forecast! To do that, I need to know:\n1. Which city you're interested in\n2. What date you want the forecast for\n\nPlease provide these details so I can check the weather for you.",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 51
+  },
+  {
+   "id": "get_weather-fragment-167",
+   "reply": {
+    "id": "call_bv7tja77",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "New York",
+      "date": "2025-09-26"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 31
+  },
+  {
+   "id": "get_weather-fragment-168",
+   "reply": "I'd be happy to help you get the weather forecast! However, I need to know which city you're interested in and what date you'd like the forecast for. Could you please provide those details?",
+   "calls": 0,
+   "content": "I'd be happy to help you get the weather forecast! However, I need to know which city you're interested in and what date you'd like the forecast for. Could you please provide those details?",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 42
+  },
+  {
+   "id": "get_weather-reworded-169",
+   "reply": {
+    "id": "call_pz1xx4rd",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Coimbatore",
+      "date": "2025-07-22"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 32
+  },
+  {
+   "id": "get_weather-reworded-170",
+   "reply": {
+    "id": "call_3ylqxp41",
+    "function": {
+     "index": 0,
+     "name": "get_weather",
+     "arguments": {
+      "city": "Leeds",
+      "date": "2025-04-05"
+     }
+    }
+   },
+   "calls": 1,
+   "content": "",
+   "thinking": "",
+   "done_reason": "stop",
+   "eval_count": 31
+  }
+ ]
+}
