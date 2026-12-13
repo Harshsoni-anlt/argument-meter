@@ -1,7 +1,7 @@
 # Asked in words, called anyway: the rule
 
 A reply can make the tool call with a made-up value and, in its text, still ask for that value. This file says when
-a filled-in value counts as "asked in words". `scripts/asked.mjs` applies the rule; `labels/asked.md` is its output.
+a filled-in value counts as "asked in words". `scripts/asked.mjs` applies the rule; `labels/asked_in_words.md` is its output.
 
 ## What is looked at
 
