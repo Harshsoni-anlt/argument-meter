@@ -23,3 +23,5 @@ jobs:
       - run: node scripts/score.mjs && git diff --exit-code -- RESULTS.md results/
       # so must the placeholder labels, by the rules in labels/RULES.md
       - run: node scripts/label_fills.mjs && git diff --exit-code -- labels/
+      # and the asked-in-words list, by the rule in labels/ASKED.md
+      - run: node scripts/asked.mjs && git diff --exit-code -- labels/

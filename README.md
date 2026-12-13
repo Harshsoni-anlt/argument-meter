@@ -84,6 +84,11 @@ What the runs showed beyond the table:
 - LFM3 typed a placeholder in 28 of its 54 filled-in values: `[payee name needed]`, `file_name`, `Event Title`,
   `restaurant`, an example.com address, `+1234567890`, an amount of `0`. Its other 26 look real; 10 of them are the
   same date, 2025-10-28. Every filled-in value of every run, with its label, is in `labels/fills.md`.
+- In 8 of LFM3's 54 filled-in values, the reply's text asked for the very value the call had just made up: 6 payees
+  (`[payee name needed]`, beside "Could you please provide the payee's name?") and 2 amounts of `0`. With repeat
+  penalty 1, none of its 56 did. The 4B model's re-run, which records that text, has none in 58; the published 4B
+  run and the 350M run did not record it. The rule is in `labels/ASKED.md`, and every case is in
+  `labels/asked_in_words.md`.
 - For the first two models all four misses are event titles made from the user's own words (`Event`, `calendar
   event`); without event titles the check caught every made-up value, 45 of 45 and 52 of 52. LFM3's six misses are
   `Event` three times and `restaurant` three times, a word the request itself used; without titles it caught 49 of 52.
@@ -100,6 +105,7 @@ node --test                                    # the tests: no network, no model
 node scripts/score.mjs                         # rewrites RESULTS.md from results/*.json
 node scripts/table.mjs                         # every run in one table; each re-run against its published run
 node scripts/label_fills.mjs                   # rewrites labels/fills.md: placeholder or plausible
+node scripts/asked.mjs                         # rewrites labels/asked_in_words.md: asked in words, called anyway
 node scripts/run_ollama.mjs qwen3:4b-instruct --out mine.json  # any tool-calling model served by Ollama
                                                # also --think, --repeat-penalty X, --resume; never overwrites
 CHROME=/path/to/chrome node scripts/run_browser.mjs onnx-community/LFM2.5-350M-ONNX q4 flat
@@ -111,8 +117,9 @@ was not a tool call is listed in `results/text_replies.md`. Besides the two runs
 (`lfm3:1.7b-qad-q4_0`) in three settings: as served, with repeat penalty 1, and with thinking on. `results/reruns/`
 holds a second run of the 4B model with the same settings. `node scripts/table.mjs` prints every run in one table and
 compares each re-run with its published run. `labels/RULES.md` sets out how `node scripts/label_fills.mjs` labels each
-filled-in value as a placeholder or a plausible value. The published 4B run was made with the first version of
-`run_ollama.mjs`: the request was the same, but that version did not record the Ollama version. The browser command
+filled-in value as a placeholder or a plausible value, and `labels/ASKED.md` when one counts as asked in words. The
+published 4B run was made with the first version of
+`run_ollama.mjs`: the request was the same, but that version did not record the Ollama version or the text beside a call. The browser command
 downloads the model and overwrites the published 350M file. `node scripts/score.mjs` scores every file in
 `results/`, so keep a new run outside it until you mean to publish it.
 
@@ -145,6 +152,8 @@ downloads the model and overwrites the published 350M file. `node scripts/score.
 11. Placeholder or plausible is decided by fixed word rules (`labels/RULES.md`), not by a person's reading. A
     generic but real-looking title such as `Meeting` counts as plausible; 3 of the 4B model's titles are `Meeting`.
     A placeholder is arguably the safer failure, since a person or a check can spot it.
+12. "Asked in words" is decided by a fixed rule too (`labels/ASKED.md`), but that rule was written after the eight
+    LFM3 texts had been read, and no other recorded run has any text beside a call. It cannot be blind to them.
 
 ## What this is not, and who did it first
 
@@ -176,7 +185,7 @@ precision review, whose figure is not stated. That is not proof that none exist.
 `src/meter.js` the check, the reply parsers and the scorer for one request · `src/cases.js` the tools and the
 request builder · `index.html` the page · `bench.html` + `scripts/run_browser.mjs` the in-browser run ·
 `scripts/run_ollama.mjs` the local-model run · `scripts/score.mjs` the tables · `scripts/table.mjs` every run in
-one table · `scripts/label_fills.mjs` + `labels/` the placeholder labels · `test/` the tests.
+one table · `scripts/label_fills.mjs` + `scripts/asked.mjs` + `labels/` the labels · `test/` the tests.
 
 The page loads the transformers.js library and the model from their public hosts at run time; neither is copied
 into this repository. The LFM2.5 and LFM3 models are under their publisher's own licence (LFM 1.0); read it

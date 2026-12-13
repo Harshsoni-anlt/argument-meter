@@ -5,6 +5,7 @@ import { ground, parseReply, scoreCase, textKind, tokens, checkCall } from "../s
 import { cases, TOOLS, schema } from "../src/cases.js";
 import { summarise } from "../scripts/score.mjs";
 import { fills } from "../scripts/label_fills.mjs";
+import { asked } from "../scripts/asked.mjs";
 
 test("ground: whole, parts, absent, empty", () => {
   assert.equal(ground("sam@x.test", "Email sam@x.test now."), "whole");
@@ -231,4 +232,14 @@ test("the README's headline figures come from results/summary.json", () => {
   assert.equal(th.oneMissing.noCall, th.oneMissing.n); assert.equal(th.byCategory.fragment.called, 0);
   has(`it still called on all ${th.byCategory.all_given.called} complete requests and on ${th.byCategory.reworded.called} of the 15 reworded ones`);
   has(`${three.reduce((t, s) => t + s.missed.length, 0)} of ${three.reduce((t, s) => t + s.invented, 0)} made-up values, all event titles or LFM3's`);
+  const ask = file => asked(JSON.parse(readFileSync(new URL(`../results/${file}`, import.meta.url), "utf8")));
+  const [aLf, aRp, aRe, aBig, aSmall] = ["lfm3_1.7b-qad-q4_0.json", "lfm3_1.7b-qad-q4_0.rp1.json", "reruns/qwen3_4b-instruct.2026-12-13.json",
+    "qwen3_4b-instruct.json", "onnx-community_LFM2.5-350M-ONNX.json"].map(ask);
+  const payees = a => `${a.asked.filter(x => x.arg === "payee").length} payees`;
+  assert.equal(aLf.asked.filter(x => x.arg === "amount" && x.value === 0).length, aLf.asked.length - aLf.asked.filter(x => x.arg === "payee").length);
+  has(`In ${aLf.asked.length} of LFM3's ${aLf.filled} filled-in values, the reply's text asked for the very value the call had just made up: ${payees(aLf)}`);
+  has(`and ${aLf.asked.length - aLf.asked.filter(x => x.arg === "payee").length} amounts of \`0\``);
+  assert.equal(aRp.asked.length, 0); has(`none of its ${aRp.filled} did`);
+  assert.equal(aRe.asked.length, 0); has(`has none in ${aRe.filled}`);
+  assert.equal(aBig.asked, null); assert.equal(aSmall.asked, null);
 });
