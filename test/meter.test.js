@@ -242,4 +242,9 @@ test("the README's headline figures come from results/summary.json", () => {
   assert.equal(aRp.asked.length, 0); has(`none of its ${aRp.filled} did`);
   assert.equal(aRe.asked.length, 0); has(`has none in ${aRe.filled}`);
   assert.equal(aBig.asked, null); assert.equal(aSmall.asked, null);
+  const raw = JSON.parse(readFileSync(new URL("../results/onnx-community_LFM2.5-350M-ONNX.json", import.meta.url), "utf8"));
+  const ids = new Set(fills(raw).map(x => x.id));
+  const beside = raw.rows.filter(r => ids.has(r.id))
+    .filter(r => r.reply.replace(/<\|tool_call_start\|>[\s\S]*?<\|tool_call_end\|>|<\|im_end\|>/g, "").trim());
+  assert.equal(beside.length, 0); has(`none of its ${aSmall.filled} has any text beside the call`);
 });

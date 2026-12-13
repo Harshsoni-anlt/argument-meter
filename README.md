@@ -85,9 +85,10 @@ What the runs showed beyond the table:
   `restaurant`, an example.com address, `+1234567890`, an amount of `0`. Its other 26 look real; 10 of them are the
   same date, 2025-10-28. Every filled-in value of every run, with its label, is in `labels/fills.md`.
 - In 8 of LFM3's 54 filled-in values, the reply's text asked for the very value the call had just made up: 6 payees
-  (`[payee name needed]`, beside "Could you please provide the payee's name?") and 2 amounts of `0`. With repeat
+  (such as `[payee name needed]`, beside "Could you please provide the payee's name?") and 2 amounts of `0`. With repeat
   penalty 1, none of its 56 did. The 4B model's re-run, which records that text, has none in 58; the published 4B
-  run and the 350M run did not record it. The rule is in `labels/ASKED.md`, and every case is in
+  run did not record it. The 350M run keeps whole raw replies, which the rule does not read; none of its 43 has
+  any text beside the call. The rule is in `labels/ASKED.md`, and every case is in
   `labels/asked_in_words.md`.
 - For the first two models all four misses are event titles made from the user's own words (`Event`, `calendar
   event`); without event titles the check caught every made-up value, 45 of 45 and 52 of 52. LFM3's six misses are
